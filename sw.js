@@ -1,4 +1,4 @@
-const CACHE_NAME = 'school-5819c-anti-addiction-v3';
+const CACHE_NAME = 'school-5819c-anti-addiction-v4';
 const ASSETS = [
   './',
   './index.html',
