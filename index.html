@@ -2,303 +2,222 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>مناهضة التدخين والادمان</title>
+
+  <!-- PWA Meta Tags & Manifest -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <meta name="theme-color" content="#7c3aed" />
+  <meta name="theme-color" content="#0B0B12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مناهضة الإدمان" />
+  <meta name="description" content="منصة توعوية ودعم نفسي تفاعلية لمناهضة التدخين والإدمان - مدرسة الدكتور مصطفى محمود" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0B12',
+            surface: '#12121F',
+            violetGlow: '#7C3AED',
+            violetBright: '#A855F7',
+            violetSoft: '#C084FC',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #0b0b12;
-      --card: #141222;
-      --card-2: #1c1830;
-      --purple: #7c3aed;
-      --purple-2: #a855f7;
-      --text: #f5f3ff;
-      --muted: #b7b0d6;
-      --border: rgba(168, 85, 247, 0.28);
-      --danger: #ef4444;
-      --ok: #22c55e;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 11, 18, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: #0B0B12;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
-    .brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; border: 1px solid var(--purple-2); }
-    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    button {
-      cursor: pointer; border: none; border-radius: 12px; padding: 10px 16px;
-      font-weight: 700; font-size: 0.95rem; transition: 0.2s ease;
+
+    .bg-mesh {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.20) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(18, 18, 31, 1) 0%, #0B0B12 100%);
     }
-    .btn-primary { background: linear-gradient(135deg, var(--purple), var(--purple-2)); color: #fff; }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: var(--purple-2); }
-    main { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 22px 16px 40px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-      padding: 22px; margin-bottom: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+
+    .glass-card {
+      background: rgba(18, 18, 31, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
-    .hidden { display: none !important; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.9rem; }
-    input, select {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      background: var(--bg); color: var(--text); border: 1px solid var(--border); margin-bottom: 14px;
+
+    .glass-card-hover {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .character-stage {
-      background: radial-gradient(circle at top, rgba(124,58,237,0.25), rgba(20,18,34,0.95));
-      border: 1px solid var(--border); border-radius: 20px; padding: 20px;
-      display: flex; flex-direction: column; gap: 14px; cursor: pointer;
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(192, 132, 252, 0.55);
+      box-shadow: 0 14px 45px rgba(124, 58, 237, 0.28);
     }
-    .char-row { display: flex; align-items: center; gap: 14px; }
-    .avatar {
-      width: 64px; height: 64px; border-radius: 18px; flex-shrink: 0;
-      background: linear-gradient(145deg, #5b21b6, #a855f7);
-      display: flex; align-items: center; justify-content: center;
-      animation: breathe 2.8s ease-in-out infinite;
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
-    @keyframes breathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    .typewriter { font-size: 1.05rem; line-height: 1.8; min-height: 84px; }
-    .hint { color: var(--muted); font-size: 0.85rem; text-align: left; }
-    .lung-box { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 14px 0; }
-    .options { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
-    .opt-btn {
-      text-align: right; width: 100%; padding: 13px 16px; border-radius: 14px;
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
     }
-    .opt-btn:hover, .opt-btn.selected { border-color: var(--purple-2); background: rgba(124,58,237,0.25); }
-    .quote-box {
-      background: linear-gradient(135deg, rgba(124,58,237,0.22), rgba(28,24,48,0.95));
-      border: 1px solid var(--purple-2); border-radius: 20px; padding: 26px; text-align: center;
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
     }
-    .quote-text { font-size: 1.25rem; line-height: 1.9; margin: 14px 0; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
-    th, td { border: 1px solid var(--border); padding: 10px; text-align: right; }
-    th { background: var(--card-2); color: #e9d5ff; }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; display: inline-block; }
-    .badge-ok { background: rgba(34,197,94,0.18); color: #86efac; }
-    .badge-warn { background: rgba(239,68,68,0.18); color: #fca5a5; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .modal-card {
-      background: var(--card); border: 1px solid var(--purple-2); border-radius: 20px;
-      max-width: 680px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 22px;
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
     }
-    .enc-banner {
-      background: rgba(124,58,237,0.2); border: 1px solid var(--purple-2);
-      border-radius: 14px; padding: 14px; margin: 12px 0; color: #f3e8ff;
+
+    .animate-float { animation: floatSlow 3.6s ease-in-out infinite; }
+    .animate-glow { animation: pulseGlow 3s ease-in-out infinite; }
+    .animate-wave { transform-origin: 75% 75%; animation: waveHand 2.4s ease-in-out infinite; }
+    .animate-fade-up { animation: fadeInUp 0.38s ease-out forwards; }
+    .typing-cursor::after {
+      content: '▍';
+      color: #C084FC;
+      margin-right: 4px;
+      animation: blinkCursor 0.9s infinite;
     }
-    footer {
-      border-top: 1px solid var(--border); background: #09090f;
-      padding: 18px 16px; text-align: center; line-height: 1.9; color: var(--muted); font-size: 0.95rem;
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0B12; }
+    ::-webkit-scrollbar-thumb { background: #4C1D95; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7C3AED; }
+
+    .lung-tissue {
+      transition: fill 0.35s ease, filter 0.35s ease;
     }
-    footer strong { color: var(--text); }
-    .status-msg { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
   </style>
 </head>
-<body>
-  <header>
-    <div class="brand">
-      <img src="./icon-192.png" alt="شعار المدرسة" />
-      <span>مناهضة التدخين والادمان</span>
+<body class="bg-mesh text-slate-100 flex flex-col min-h-screen">
+
+  <!-- Fixed Top Header -->
+  <header class="fixed top-0 inset-x-0 z-40 h-16 glass-card border-b border-purple-500/20 px-4 sm:px-6 flex items-center justify-between">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="app.handleHeaderLogoClick()">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-purple-900/50 overflow-hidden">
+        <img src="./icon-192.png" alt="شعار المدرسة" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <svg style="display:none" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 15.5s-3.5-2.1-3.5-4.3a2 2 0 0 1 3.5-1.2 2 2 0 0 1 3.5 1.2c0 2.2-3.5 4.3-3.5 4.3z" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-l from-white via-purple-200 to-purple-400 bg-clip-text text-transparent">
+          مناهضة التدخين والادمان
+        </h1>
+        <p class="text-[10px] sm:text-xs text-purple-300/80 -mt-1">منصة التوعية والدعم السري</p>
+      </div>
     </div>
-    <div class="nav-btns">
-      <button class="btn-ghost" id="btnEncyclopedia">موسوعة التوعية</button>
-      <button class="btn-ghost" id="btnInstall" class="hidden">تثبيت التطبيق</button>
-      <button class="btn-ghost" id="btnSwitchRole">تبديل الدور</button>
+
+    <div class="flex items-center gap-2">
+      <button id="pwaInstallBtn" onclick="app.installPWA()" class="hidden px-3 py-2 rounded-xl bg-fuchsia-600/25 hover:bg-fuchsia-600/40 border border-fuchsia-400/40 text-fuchsia-100 text-xs sm:text-sm font-bold transition active:scale-95">
+        تثبيت
+      </button>
+      <button onclick="app.openEncyclopedia()" class="px-3 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 border border-purple-400/30 text-purple-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition active:scale-95">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span class="hidden sm:inline">موسوعة التوعية</span>
+        <span class="sm:hidden">التوعية</span>
+      </button>
     </div>
   </header>
 
-  <main>
-    <!-- Role Selection -->
-    <section id="viewRole" class="card">
-      <h2 style="margin-bottom:10px;">مرحبًا بك في المنصة التوعوية</h2>
-      <p style="color:var(--muted); margin-bottom:18px;">اختر طريقة الدخول للمتابعة:</p>
-      <div class="grid-2">
-        <button class="btn-primary" id="chooseStudent" style="padding:18px;">دخول طالب</button>
-        <button class="btn-ghost" id="chooseAdmin" style="padding:18px;">دخول أدمن</button>
-      </div>
-      <div id="adminPassBox" class="hidden" style="margin-top:18px;">
-        <label for="adminPass">أدخل كلمة سر الأدمن</label>
-        <input type="password" id="adminPass" placeholder="كلمة السر" />
-        <button class="btn-primary" id="submitAdminPass">تأكيد الدخول</button>
-        <p id="adminErr" class="status-msg" style="color:#fca5a5;"></p>
-      </div>
-    </section>
-
-    <!-- Returning Student Daily Quote -->
-    <section id="viewDailyQuote" class="card hidden">
-      <div class="quote-box">
-        <span class="badge badge-ok" id="quoteDayLabel"></span>
-        <h2 style="margin-top:10px;">مقولة اليوم التحفيزية</h2>
-        <p class="quote-text" id="dailyQuoteText"></p>
-        <p id="studentWelcome" style="color:var(--muted); font-size:0.92rem;"></p>
-      </div>
-      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn-ghost" id="openEncFromQuote">قراءة موسوعة التوعية</button>
-        <button class="btn-ghost" id="resetLocalStudent">تسجيل بحساب آخر على هذا الجهاز</button>
-      </div>
-    </section>
-
-    <!-- Student Registration -->
-    <section id="viewRegister" class="card hidden">
-      <h2 style="margin-bottom:8px;">تسجيل بيانات الطالب</h2>
-      <p style="color:var(--muted); margin-bottom:16px;">جميع البيانات محمية بسرية تامة ولا تُستخدم إلا للدعم والمتابعة.</p>
-      <label for="stName">الاسم الكامل</label>
-      <input type="text" id="stName" placeholder="اكتب اسمك" required />
-      <label for="stPhone">رقم الهاتف</label>
-      <input type="tel" id="stPhone" placeholder="01xxxxxxxxx" required />
-      <label for="stBirth">تاريخ الميلاد</label>
-      <input type="date" id="stBirth" required />
-      <button class="btn-primary" id="btnSaveStudent">تم</button>
-      <p id="regStatus" class="status-msg"></p>
-    </section>
-
-    <!-- Interactive Awareness (Kiryu-like) -->
-    <section id="viewStory" class="card hidden">
-      <div class="character-stage" id="storyStage">
-        <div class="char-row">
-          <div class="avatar" aria-hidden="true">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="8" r="4" fill="#fff"/>
-              <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" fill="#fff"/>
-            </svg>
-          </div>
-          <div>
-            <div style="font-weight:800; color:#e9d5ff;" id="storyTitle">المرشد التوعوي</div>
-            <div style="font-size:0.85rem; color:var(--muted);" id="storyProgress">المشهد 1</div>
-          </div>
-        </div>
-        <div class="typewriter" id="storyText"></div>
-
-        <div id="lungInteractive" class="lung-box hidden">
-          <svg id="lungSvg" width="150" height="120" viewBox="0 0 160 120">
-            <path id="lungLeft" d="M72 24 C45 24, 24 50, 24 84 C24 102, 42 110, 62 104 C70 101, 74 92, 74 80 Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="2"/>
-            <path id="lungRight" d="M88 24 C115 24, 136 50, 136 84 C136 102, 118 110, 98 104 C90 101, 86 92, 86 80 Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="2"/>
-          </svg>
-          <button type="button" class="btn-primary" id="btnPuffLung">اضغط هنا لمحاكاة سيجارة (الضغطات: <span id="puffCount">0</span>)</button>
-          <p id="lungNote" class="status-msg"></p>
-        </div>
-
-        <div class="hint">اضغط في أي مكان على البطاقة لإظهار النص أو الانتقال للمشهد التالي</div>
-      </div>
-      <div style="margin-top:14px; display:flex; justify-content:space-between; gap:10px;">
-        <button class="btn-ghost" id="skipToStatus">الانتقال إلى الاختيار مباشرة</button>
-      </div>
-    </section>
-
-    <!-- Status Choice -->
-    <section id="viewStatus" class="card hidden">
-      <h2 style="margin-bottom:12px;">بعد العرض التوعوي، ما موقفك الحالي؟</h2>
-      <div class="grid-2">
-        <button class="btn-ghost" id="chooseNonAddicted" style="padding:18px;">غير مدمن</button>
-        <button class="btn-primary" id="chooseAddicted" style="padding:18px;">مدمن</button>
-      </div>
-    </section>
-
-    <!-- Non-addicted message -->
-    <section id="viewNonAddicted" class="card hidden">
-      <div class="quote-box">
-        <h2>أحسنت وبارك الله فيك</h2>
-        <p class="quote-text">شاطر جدا واستمر على كده، وأنت كده على الطريق الصحيح وحافظ على نفسك، وشكرا على استخدام الموقع.</p>
-        <button class="btn-primary" id="finishNonAddicted">الذهاب إلى مقولة اليوم</button>
-      </div>
-    </section>
-
-    <!-- Addiction Type Selection -->
-    <section id="viewAddictionType" class="card hidden">
-      <h2 style="margin-bottom:12px;">اختر نوع الإدمان</h2>
-      <div id="addictionTypesList" class="grid-2"></div>
-    </section>
-
-    <!-- 18 Questions -->
-    <section id="viewQuestions" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2 id="qCounter">السؤال 1 من 18</h2>
-        <span class="badge badge-warn" id="qTypeBadge"></span>
-      </div>
-      <p id="qText" style="font-size:1.1rem; line-height:1.7; margin-bottom:12px;"></p>
-      <div id="qOptions" class="options"></div>
-      <div id="qEncouragement" class="enc-banner hidden"></div>
-      <button class="btn-primary" id="btnNextQ" disabled>التالي</button>
-    </section>
-
-    <!-- Completion -->
-    <section id="viewDone" class="card hidden">
-      <div class="quote-box">
-        <h2>شكرًا لثقتك بنا</h2>
-        <p class="quote-text">شكرا ليك على ثقتك فينا، وجميع معلوماتك محدش هيعرفها، وسيتم التواصل معك من شخص مسؤول لمتابعة حالتك.</p>
-        <button class="btn-primary" id="goDailyAfterDone">عرض مقولة اليوم التحفيزية</button>
-      </div>
-    </section>
-
-    <!-- Admin Dashboard -->
-    <section id="viewAdmin" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <h2>لوحة تحكم الأدمن</h2>
-        <button class="btn-ghost" id="btnRefreshAdmin">تحديث البيانات</button>
-      </div>
-      <p id="adminStatus" class="status-msg"></p>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>الاسم</th>
-              <th>السن</th>
-              <th>الهاتف</th>
-              <th>الحالة</th>
-              <th>نوع الإدمان</th>
-              <th>المدة</th>
-              <th>استعراض</th>
-            </tr>
-          </thead>
-          <tbody id="adminTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Encyclopedia Modal -->
-    <div id="encModal" class="modal-backdrop hidden">
-      <div class="modal-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <h3>موسوعة التوعية (12 قسمًا)</h3>
-          <button class="btn-ghost" id="closeEnc">إغلاق</button>
-        </div>
-        <div id="encSections"></div>
-      </div>
-    </div>
-
-    <!-- Student Details Modal -->
-    <div id="detailModal" class="modal-backdrop hidden">
-      <div class="modal-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <h3 id="detailTitle">إجابات الطالب</h3>
-          <button class="btn-ghost" id="closeDetail">إغلاق</button>
-        </div>
-        <div id="detailBody"></div>
-      </div>
+  <!-- Main Content Container -->
+  <main id="appRoot" class="flex-1 w-full max-w-4xl mx-auto px-4 pt-24 pb-28 flex flex-col justify-center">
+    <div class="flex flex-col items-center justify-center py-20 text-purple-300">
+      <div class="w-10 h-10 border-4 border-purple-500/30 border-t-purple-400 rounded-full animate-spin mb-4"></div>
+      <p class="text-sm font-semibold">جاري تحميل المنصة...</p>
     </div>
   </main>
 
-  <footer>
-    <div><strong>قام بهذا الموقع مدرسة الدكتور مصطفى محمود</strong></div>
-    <div><strong>قام بتطوير هذا الموقع الطالب Mina.R.S</strong></div>
+  <!-- Fixed Bottom Footer (Always Visible) -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 glass-card border-t border-purple-500/20 py-2.5 px-4 text-center">
+    <p class="text-xs sm:text-sm font-bold text-slate-200 leading-tight">
+      قام بهذا الموقع مدرسة الدكتور مصطفى محمود
+    </p>
+    <p class="text-[11px] sm:text-xs font-semibold text-purple-300 mt-0.5 leading-tight">
+      قام بتطوير هذا الموقع الطالب Mina.R.S
+    </p>
   </footer>
+
+  <!-- Toast -->
+  <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] hidden max-w-md w-[92%]">
+    <div class="glass-card border-purple-400/50 rounded-2xl px-4 py-3 flex items-center gap-3 shadow-2xl shadow-purple-950/60">
+      <div id="toastIcon" class="w-8 h-8 rounded-full bg-purple-600/30 flex items-center justify-center text-purple-200 shrink-0"></div>
+      <p id="toastMessage" class="text-sm font-semibold text-white flex-1"></p>
+    </div>
+  </div>
+
+  <!-- Encyclopedia Modal -->
+  <div id="encyclopediaModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+    <div class="max-w-4xl mx-auto glass-card rounded-3xl border border-purple-500/30 overflow-hidden my-4 animate-fade-up">
+      <div class="sticky top-0 z-10 bg-[#12121F]/95 backdrop-blur border-b border-purple-500/25 px-5 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">موسوعة التوعية ضد الإدمان</h2>
+          <p class="text-xs text-purple-300">التثقيف والوقاية والصحة النفسية — 12 قسمًا موثوقًا</p>
+        </div>
+        <button onclick="app.closeEncyclopedia()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 flex items-center justify-center font-bold text-xl transition">✕</button>
+      </div>
+      <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div id="encTabs" class="md:col-span-4 flex md:flex-col gap-2 overflow-x-auto md:overflow-visible pb-2 md:pb-0"></div>
+        <div id="encContent" class="md:col-span-8 bg-black/30 rounded-2xl border border-purple-500/15 p-4 sm:p-5 max-h-[65vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Student Detail Modal -->
+  <div id="studentDetailModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+    <div class="max-w-3xl mx-auto glass-card rounded-3xl border border-purple-500/35 overflow-hidden my-6 animate-fade-up">
+      <div class="bg-[#12121F] border-b border-purple-500/25 px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="detailModalName" class="text-lg font-extrabold text-white">بيانات الطالب</h3>
+          <p id="detailModalSub" class="text-xs text-purple-300 mt-0.5"></p>
+        </div>
+        <button onclick="app.closeStudentDetail()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 flex items-center justify-center font-bold text-xl">✕</button>
+      </div>
+      <div id="detailModalBody" class="p-5 max-h-[70vh] overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getFirestore, collection, doc, setDoc, updateDoc, getDocs, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, updateDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBbhwkG_YCy8geqXL9YE-KK2Gm6f72hVL4",
@@ -310,429 +229,501 @@
       measurementId: "G-KF8XR75QPM"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    let db = null;
+    let studentsCache = [];
+    let unsubscribeStudents = null;
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+    function initFirebase() {
+      try {
+        const fbApp = initializeApp(firebaseConfig);
+        db = getFirestore(fbApp);
+      } catch (err) {
+        console.error('Firebase init error:', err);
+      }
     }
 
-    let deferredPrompt = null;
-    const btnInstall = document.getElementById("btnInstall");
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      btnInstall.classList.remove("hidden");
-    });
-    btnInstall.addEventListener("click", async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      btnInstall.classList.add("hidden");
-    });
+    async function saveStudentRecord(studentObj) {
+      localStorage.setItem('maha_student_record', JSON.stringify(studentObj));
+      if (!db) return;
+      try {
+        await setDoc(doc(db, 'students', studentObj.id), studentObj, { merge: true });
+      } catch (err) {
+        console.error('Save student error:', err);
+      }
+    }
+
+    async function updateStudentRecord(studentId, patchObj) {
+      const existing = JSON.parse(localStorage.getItem('maha_student_record') || '{}');
+      const merged = { ...existing, ...patchObj };
+      localStorage.setItem('maha_student_record', JSON.stringify(merged));
+      if (!db) return;
+      try {
+        await updateDoc(doc(db, 'students', studentId), patchObj);
+      } catch (err) {
+        console.error('Update student error:', err);
+      }
+    }
+
+    function listenToStudents(callback) {
+      if (!db) {
+        const local = localStorage.getItem('maha_student_record');
+        studentsCache = local ? [JSON.parse(local)] : [];
+        callback(studentsCache);
+        return;
+      }
+      if (unsubscribeStudents) unsubscribeStudents();
+      unsubscribeStudents = onSnapshot(
+        collection(db, 'students'),
+        (snap) => {
+          const list = [];
+          snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          studentsCache = list;
+          callback(list);
+        },
+        (err) => {
+          console.error('Snapshot error:', err);
+          const local = localStorage.getItem('maha_student_record');
+          callback(local ? [JSON.parse(local)] : []);
+        }
+      );
+    }
 
     const ADDICTION_TYPES = [
-      "ادمان التدخين", "ادمان الكحول", "ادمان المخدرات", "ادمان الهاتف",
-      "ادمان الالعاب الالكترونيه", "ادمان الاباحيه", "ادمان العاده السرية", "ادمان القمار"
+      { id: 'ادمان التدخين', title: 'إدمان التدخين', icon: '🚬', desc: 'النيكوتين والسجائر ومشتقات التبغ' },
+      { id: 'ادمان الكحول', title: 'إدمان الكحول', icon: '🍷', desc: 'صعوبة التحكم في تناول المشروبات الكحولية' },
+      { id: 'ادمان المخدرات', title: 'إدمان المخدرات', icon: '⚠️', desc: 'الاعتماد على مواد تؤثر في الدماغ والسلوك' },
+      { id: 'ادمان الهاتف', title: 'إدمان الهاتف', icon: '📱', desc: 'الاستخدام المفرط على حساب النوم والدراسة' },
+      { id: 'ادمان الالعاب الالكترونيه', title: 'إدمان الألعاب الإلكترونية', icon: '🎮', desc: 'فقدان السيطرة على وقت اللعب' },
+      { id: 'ادمان الاباحيه', title: 'إدمان الإباحية', icon: '🔒', desc: 'المشاهدة القهرية التي تؤثر على الحياة اليومية' },
+      { id: 'ادمان العاده السرية', title: 'إدمان العادة السرية', icon: '🧠', desc: 'عندما تصبح خارج السيطرة وتؤثر على حياتك' },
+      { id: 'ادمان القمار', title: 'إدمان القمار', icon: '🎲', desc: 'المراهنة المستمرة رغم الخسائر المالية والنفسية' }
     ];
 
     const QUESTIONS = [
-      { q: "منذ متى بدأت الادمان؟", opts: ["أقل من شهر.", "من شهر إلى 6 أشهر.", "من 6 أشهر إلى سنة.", "من سنة إلى 3 سنوات.", "أكثر من 3 سنوات."] },
-      { q: "كم مرة تمارس هذا السلوك أو تستخدم هذه المادة؟", opts: ["مرة أو أقل أسبوعيًا.", "2–3 مرات أسبوعيًا.", "4–6 مرات أسبوعيًا.", "يوميًا.", "عدة مرات يوميًا."] },
-      { q: "كم من الوقت يستغرق منك يوميًا؟", opts: ["أقل من نصف ساعة.", "نصف ساعة إلى ساعة.", "1–3 ساعات.", "3–5 ساعات.", "أكثر من 5 ساعات.", "لا ينطبق."] },
-      { q: "هل زاد معدل ممارستك أو استخدامك بمرور الوقت؟", opts: ["لا.", "زيادة بسيطة.", "زيادة متوسطة.", "زيادة كبيرة."] },
-      { q: "هل تستطيع التوقف عن هذا السلوك عندما تقرر ذلك؟", opts: ["بسهولة.", "بصعوبة بسيطة.", "بصعوبة متوسطة.", "بصعوبة شديدة.", "لا أستطيع."] },
-      { q: "هل حاولت التوقف أو التقليل من قبل؟", opts: ["لم أحاول.", "حاولت ونجحت.", "حاولت وعدت إليه.", "حاولت ولم أستطع."] },
-      { q: "هل تشعر برغبة قوية في العودة إليه عندما تبتعد عنه؟", opts: ["أبدًا.", "نادرًا.", "أحيانًا.", "غالبًا.", "دائمًا."] },
-      { q: "هل تشعر بالتوتر أو الانزعاج عندما لا تستطيع ممارسته؟", opts: ["أبدًا.", "نادرًا.", "أحيانًا.", "غالبًا.", "دائمًا."] },
-      { q: "هل أثر على مستواك الدراسي أو قدرتك على التركيز؟", opts: ["لا إطلاقًا.", "بدرجة بسيطة.", "بدرجة متوسطة.", "بدرجة كبيرة.", "بدرجة كبيرة جدًا."] },
-      { q: "هل أثر على نومك أو روتينك اليومي؟", opts: ["لا إطلاقًا.", "بدرجة بسيطة.", "بدرجة متوسطة.", "بدرجة كبيرة.", "بدرجة كبيرة جدًا."] },
-      { q: "هل أثر على علاقتك بأسرتك أو أصدقائك؟", opts: ["لا إطلاقًا.", "بدرجة بسيطة.", "بدرجة متوسطة.", "بدرجة كبيرة.", "بدرجة كبيرة جدًا."] },
-      { q: "هل تسبب في مشكلات صحية أو جسدية؟", opts: ["لا إطلاقًا.", "بدرجة بسيطة.", "بدرجة متوسطة.", "بدرجة كبيرة.", "بدرجة كبيرة جدًا."] },
-      { q: "هل جعلك تهمل مسؤولياتك أو أنشطتك المعتادة؟", opts: ["لا إطلاقًا.", "بدرجة بسيطة.", "بدرجة متوسطة.", "بدرجة كبيرة.", "بدرجة كبيرة جدًا."] },
-      { q: "ما السبب الذي يجعلك تلجأ لهذا السلوك غالبًا؟", opts: ["الملل والفراغ.", "التوتر والضغط النفسي.", "الحزن أو الوحدة.", "الفضول والمتعة.", "تأثير الأصدقاء.", "لا أعرف سببًا محددًا."] },
-      { q: "هل تشعر بالندم أو الضيق بعد ممارسته؟", opts: ["أبدًا.", "نادرًا.", "أحيانًا.", "غالبًا.", "دائمًا."] },
-      { q: "هل سبق أن تعرضت لأعراض جسدية أو نفسية شديدة عند محاولة التوقف؟", opts: ["نعم.", "لا.", "غير متأكد."] },
-      { q: "هل سبق أن طلبت مساعدة من طبيب أو أخصائي نفسي بسبب هذه المشكلة؟", opts: ["نعم.", "لا.", "أفكر في ذلك."] },
-      { q: "هل ترغب في الحصول على مساعدة للتعامل مع هذه المشكلة؟", opts: ["نعم، في أقرب وقت.", "نعم، لكن ليس الآن.", "ربما، أحتاج إلى معرفة المزيد.", "لا أرغب حاليًا."] }
+      { id: 'q1', text: 'منذ متى بدأت الإدمان؟', options: ['أقل من شهر', 'من شهر إلى 6 أشهر', 'من 6 أشهر إلى سنة', 'من سنة إلى 3 سنوات', 'أكثر من 3 سنوات'] },
+      { id: 'q2', text: 'كم مرة تمارس هذا السلوك أو تستخدم هذه المادة؟', options: ['مرة أو أقل أسبوعيًا', '2–3 مرات أسبوعيًا', '4–6 مرات أسبوعيًا', 'يوميًا', 'عدة مرات يوميًا'] },
+      { id: 'q3', text: 'كم من الوقت يستغرق منك يوميًا؟', options: ['أقل من نصف ساعة', 'نصف ساعة إلى ساعة', '1–3 ساعات', '3–5 ساعات', 'أكثر من 5 ساعات', 'لا ينطبق'] },
+      { id: 'q4', text: 'هل زاد معدل ممارستك أو استخدامك بمرور الوقت؟', options: ['لا', 'زيادة بسيطة', 'زيادة متوسطة', 'زيادة كبيرة'] },
+      { id: 'q5', text: 'هل تستطيع التوقف عن هذا السلوك عندما تقرر ذلك؟', options: ['بسهولة', 'بصعوبة بسيطة', 'بصعوبة متوسطة', 'بصعوبة شديدة', 'لا أستطيع'] },
+      { id: 'q6', text: 'هل حاولت التوقف أو التقليل من قبل؟', options: ['لم أحاول', 'حاولت ونجحت', 'حاولت وعدت إليه', 'حاولت ولم أستطع'] },
+      { id: 'q7', text: 'هل تشعر برغبة قوية في العودة إليه عندما تبتعد عنه؟', options: ['أبدًا', 'نادرًا', 'أحيانًا', 'غالبًا', 'دائمًا'] },
+      { id: 'q8', text: 'هل تشعر بالتوتر أو الانزعاج عندما لا تستطيع ممارسته؟', options: ['أبدًا', 'نادرًا', 'أحيانًا', 'غالبًا', 'دائمًا'] },
+      { id: 'q9', text: 'هل أثر على مستواك الدراسي أو قدرتك على التركيز؟', options: ['لا إطلاقًا', 'بدرجة بسيطة', 'بدرجة متوسطة', 'بدرجة كبيرة', 'بدرجة كبيرة جدًا'] },
+      { id: 'q10', text: 'هل أثر على نومك أو روتينك اليومي؟', options: ['لا إطلاقًا', 'بدرجة بسيطة', 'بدرجة متوسطة', 'بدرجة كبيرة', 'بدرجة كبيرة جدًا'] },
+      { id: 'q11', text: 'هل أثر على علاقتك بأسرتك أو أصدقائك؟', options: ['لا إطلاقًا', 'بدرجة بسيطة', 'بدرجة متوسطة', 'بدرجة كبيرة', 'بدرجة كبيرة جدًا'] },
+      { id: 'q12', text: 'هل تسبب في مشكلات صحية أو جسدية؟', options: ['لا إطلاقًا', 'بدرجة بسيطة', 'بدرجة متوسطة', 'بدرجة كبيرة', 'بدرجة كبيرة جدًا'] },
+      { id: 'q13', text: 'هل جعلك تهمل مسؤولياتك أو أنشطتك المعتادة؟', options: ['لا إطلاقًا', 'بدرجة بسيطة', 'بدرجة متوسطة', 'بدرجة كبيرة', 'بدرجة كبيرة جدًا'] },
+      { id: 'q14', text: 'ما السبب الذي يجعلك تلجأ لهذا السلوك غالبًا؟', options: ['الملل والفراغ', 'التوتر والضغط النفسي', 'الحزن أو الوحدة', 'الفضول والمتعة', 'تأثير الأصدقاء', 'لا أعرف سببًا محددًا'] },
+      { id: 'q15', text: 'هل تشعر بالندم أو الضيق بعد ممارسته؟', options: ['أبدًا', 'نادرًا', 'أحيانًا', 'غالبًا', 'دائمًا'] },
+      { id: 'q16', text: 'هل سبق أن تعرضت لأعراض جسدية أو نفسية شديدة عند محاولة التوقف؟', options: ['نعم', 'لا', 'غير متأكد'] },
+      { id: 'q17', text: 'هل سبق أن طلبت مساعدة من طبيب أو أخصائي نفسي بسبب هذه المشكلة؟', options: ['نعم', 'لا', 'أفكر في ذلك'] },
+      { id: 'q18', text: 'هل ترغب في الحصول على مساعدة للتعامل مع هذه المشكلة؟', options: ['نعم، في أقرب وقت', 'نعم، لكن ليس الآن', 'ربما، أحتاج إلى معرفة المزيد', 'لا أرغب حاليًا'] }
     ];
 
-    const QUOTES_31 = [
-      "كل يوم جديد يبدأ في حياتك هو صفحة بيضاء تستحق أن تكتب فيها قصة قوة وإرادة، فالتعافي لا يحتاج إلى كمال بل إلى خطوة صادقة اليوم.",
-      "الاعتراف بالمشكلة ليس ضعفًا كما يظن البعض، بل هو أول دليل على أن بداخلك وعيًا يريد لك حياة أنقى ومستقبلًا يليق بك.",
-      "لا تقسُ على نفسك بسبب ما مضى، فالإنسان يتعلم من عثراته، والعودة إلى الطريق الصحيح في أي لحظة انتصار حقيقي.",
-      "الرغبة العابرة قد تبدو قوية لثوانٍ، لكنها أضعف من قرارك الثابت بأن تحمي صحتك وعقلك وكرامتك.",
-      "صحتك أمانة في عنقك، وكل ساعة تقضيها بعيدًا عن الإدمان تمنح رئتيك وقلبك وعقلك فرصة للتنفس من جديد.",
-      "لسنا مطالبين بأن نغير كل شيء في يوم واحد، يكفي أن نصمد في هذا اليوم فقط ثم نكرر الصمود غدًا.",
-      "الصحبة الحقيقية هي التي تشد بيدك نحو النور، لا التي تدفعك إلى ما يؤذيك ويؤذي مستقبلك.",
-      "الوعي نصف العلاج، وأنت اليوم أصبحت أكثر فهمًا لنفسك ولما يضرك، وهذا وحده رصيد كبير.",
-      "لا تجعل لحظة فضول أو ضغط عابر تسرق منك أحلامك الدراسية والمهنية التي تعبت لتصل إليها.",
-      "التعافي رحلة إنسانية قد تتخللها أيام صعبة، لكن الاستمرار رغم الصعوبة هو ما يصنع الفارق.",
-      "اطلب المساعدة دون خجل؛ فالأقوياء هم من يعرفون متى يحتاجون إلى يد تمتد إليهم بالخبرة والدعم.",
-      "عقلك يستحق صفاءً حقيقيًا لا زيفًا مؤقتًا يعقبه ندم وتعب وشتات.",
-      "كل مرة تقول فيها لا لعادة مؤذية، تبني لبنة جديدة في جدار قوتك الشخصية.",
-      "المستقبل لا يُبنى بالهروب من المشكلات، بل بمواجهتها بهدوء وخطوات مدروسة ومع من يثقون بك.",
-      "تذكر أنك لست وحدك في هذه الطريق، فهناك من يهتم لأمرك ويتمنى أن يراك بخير.",
-      "النوم الهادئ والتركيز الواضح نعمة لا تُقدّر بثمن، وهما من أوائل ما يعود إليك حين تبدأ التغيير.",
-      "الانتكاسة إن حدثت ليست نهاية السباق، بل تنبيه لتعديل الخطة والعودة أسرع وأكثر خبرة.",
-      "حريتك الحقيقية تبدأ عندما تملك قرارك ولا تملكه مادة أو شاشة أو عادة.",
-      "الوقت الذي يضيع في الإدمان لا يعود، لكن الوقت الذي تستثمره في نفسك اليوم يضاعف ثماره غدًا.",
-      "اختر لنفسك بدائل صحية تشبع روحك؛ رياضة، قراءة، موهبة، أو حديث صادق مع إنسان مطمئن.",
-      "الهدوء النفسي لا يُشترى بالمسكنات المؤقتة، بل يُبنى بالصبر ومعالجة الجذور.",
-      "أنت أكبر من أي عادة سيئة، وقدرتك على التغيير أكبر مما تتخيل.",
-      "كل أسبوع يمر دون انقياد للإدمان هو شهادة عملية بأن إرادتك حية.",
-      "لا تقارن نفسك بغيرك؛ قارن نفسك بالنسخة التي كانت تحاول بالأمس ونجحت في البقاء.",
-      "الصدق مع النفس ومع المختص يختصر سنوات من التخبط والمعاناة.",
-      "حافظ على أسرتك وأحلامك؛ فالأثر الطيب الذي تتركه في حياتك يبدأ من قرار تحمي به ذاتك.",
-      "التحدي الحقيقي ليس في البداية الحماسية، بل في الوفاء للقرار حين يقل الحماس.",
-      "مهما طال الليل، فإن الصباح قادم؛ ومهما طالت فترة الاعتماد، فإن الشفاء ممكن.",
-      "اجعل كرامتك وراحتك النفسية خطًا أحمر لا تسمح لأي سلوك أن يتجاوزه.",
-      "خطوة صغيرة اليوم قد تنقذ سنوات كاملة من عمرك وجهدك ومستقبلك.",
-      "أنت تستحق حياة متوازنة مطمئنة، وبدايتك اليوم كافية لتصنع هذا الفرق."
+    const ENCOURAGEMENTS = [
+      'أنت تأخذ خطوة شجاعة جدًا بإجابتك بصراحة. استمر، ونحن معك وفي ظهرك دائمًا.',
+      'تذكّر أن الوعي بالمشكلة هو نصف الحل. أنت لست شخصًا سيئًا، والوقت ما زال أمامك للتعافي.',
+      'كل خطوة صغيرة اليوم تصنع فارقًا كبيرًا غدًا. نحن فخورون بمحاولتك وحرصك على نفسك.',
+      'أنت أقوى من أي عادة. لا تتردد في إكمال الأسئلة حتى نتمكن من مساعدتك بأفضل طريقة.'
     ];
 
-    const STORY_SCENES = [
-      { title: "السرية والأمان", text: "مرحبًا بك. جميع معلوماتك الشخصية وردودك محمية بشدة، ولن تتسرب أي بيانات، والمتابعة تتم في سرية تامة مع الشخص المسؤول.", lung: false },
-      { title: "ما هو الإدمان؟", text: "الإدمان ليس مجرد تدخين؛ فهناك إدمان المواد مثل التدخين والكحول والمخدرات، وإدمانات سلوكية مثل الهاتف والألعاب الإلكترونية والمحتوى الإباحي والعادة السرية والقمار.", lung: false },
-      { title: "تجربة الرئة التفاعلية", text: "جرّب الضغط على الرئة أدناه كأنها تتعرض للسيجارة، ولاحظ كيف يتغير لونها وتزداد المخاطر مع الاستمرار.", lung: true },
-      { title: "الآثار والأمل", text: "الأضرار قد تطول الصحة والدراسة والأسرة والمستقبل، لكن الإدمان ليس ضعفًا في الشخصية، والتعافي ممكن ومتاح.", lung: false }
+    const DAILY_QUOTES = [
+      'أنت تستحق حياة أفضل، وأول خطوة تبدأ بقرار صغير اليوم.',
+      'الاعتراف بالمشكلة ليس ضعفًا، بل هو أعظم علامات الشجاعة والقوة.',
+      'صحتك النفسية والجسدية أهم من أي عادة عابرة.',
+      'لا تجعل لحظة فضول أو ضغط تحدد مستقبلك الجميل.',
+      'ليس عليك مواجهة كل شيء وحدك؛ طلب المساعدة يصنع الفرق.',
+      'التغيير الحقيقي لا يحتاج إلى الكمال، بل إلى خطوات صغيرة مستمرة.',
+      'التعافي ممكن دائمًا، والبدء متأخرًا أفضل كثيرًا من عدم البدء.',
+      'مستقبلك يستحق أن تحافظ عليه وتدافع عنه كل يوم.',
+      'أنت لست ماضيك ولا أخطاءك؛ أنت الشخص الذي تقرر أن تكونه اليوم.',
+      'كل يوم جديد هو فرصة حقيقية لصفحة أنظف وأكثر هدوءًا.',
+      'القوة الحقيقية هي أن تختار نفسك عندما يكون الأمر صعبًا.',
+      'لا تخجل من طلب الدعم؛ الأبطال أيضًا يطلبون المساعدة.',
+      'العادة التي تتعبك اليوم يمكنك استبدالها بعادة تحررك غدًا.',
+      'تذكّر لماذا بدأت رحلة التغيير، فهدفك يستحق كل هذا المجهود.',
+      'الفشل لا يعني النهاية، بل يعني أنك ما زلت تحاول وتتعلم.',
+      'عقلك وجسدك أمانة، فاعتنِ بهما كما تعتني بأغلى ما تملك.',
+      'الانتصار على النفس هو أعظم الانتصارات وأكثرها بقاءً.',
+      'ابتعد عن كل ما يسرق منك نومك، وتركيزك، وسلامك الداخلي.',
+      'ثقتك بنفسك تنمو في كل مرة تقول فيها "لا" لما يضرك.',
+      'لا تقارن نفسك بغيرك؛ قارن نفسك اليوم بما كنت عليه بالأمس.',
+      'الأيام الصعبة لا تدوم، لكن قوتك التي تبنيها فيها ستدوم.',
+      'أنت قادر على استعادة سيطرتك على وقتك وحياتك من جديد.',
+      'الهدوء الحقيقي لا يأتي من الهروب، بل من المواجهة بوعي.',
+      'كل دقيقة تمر بعيدًا عن العادة الضارة هي انتصار يسجله تاريخك.',
+      'كن لطيفًا مع نفسك وأنت تتعافى؛ فالنمو يحتاج إلى صبر.',
+      'هناك دائمًا أمل ما دامت لديك رغبة صادقة في التغيير.',
+      'أحط نفسك بأشخاص يشجعونك على أن تكون النسخة الأفضل منك.',
+      'لا تتوقف عندما تتعب، توقف فقط عندما تصل إلى بر الأمان.',
+      'صوتك الداخلي يجب أن يكون داعمًا لك، لا قاسيًا عليك.',
+      'حياتك أكبر وأجمل بكثير من أن تُختصر في عادة تسيطر عليك.',
+      'نحن نؤمن بك وبقدرتك على تجاوز هذه المرحلة وبداية حياة مشرقة.'
     ];
 
-    const ENC_SECTIONS = [
-      ["01. مقدمة عن الإدمان", "الإدمان حالة يفقد فيها الشخص قدرًا من السيطرة رغم الأضرار، وهو مشكلة صحية معقدة وليس ضعفًا في الشخصية، والتعافي ممكن."],
-      ["02. أنواع الإدمان الثمانية", "التدخين والنيكوتين، الكحول، المخدرات، الاستخدام المفرط للهاتف، الألعاب الإلكترونية، المحتوى الإباحي، العادة السرية، القمار."],
-      ["03. الأضرار العامة", "تؤثر على المخ والجهاز العصبي، النوم، التركيز، العلاقات الأسرية، التحصيل الدراسي، والوضع المالي."],
-      ["04. التدخين والنيكوتين", "يرتبط بأمراض القلب والرئة والسرطان والتدخين السلبي، والبدء المبكر يضر بالدماغ النامي."],
-      ["05. الكحول", "يؤثر على الذاكرة والحكم والكبد والنوم ويزيد الحوادث والمخاطر لدى المراهقين."],
-      ["06. المخدرات", "تختلف حسب المادة وقد تسبب اعتمادًا أو تسممًا أو جرعة زائدة وتدهورًا دراسيًا واجتماعيًا."],
-      ["07. الهاتف والألعاب الإلكترونية", "الخطورة تكمن في فقدان السيطرة وتقديمها على النوم والدراسة والمسؤوليات."],
-      ["08. المحتوى الإباحي والعادة السرية", "العادة السرية شائعة ولا تسبب العقم أو العمى، لكن التقييم يلزم عند فقدان السيطرة وتأثيرها السلبي."],
-      ["09. القمار والمراهنات", "يؤدي إلى خسائر مالية وديون وكذب وتوتر أسري ومحاولة تعويض الخسائر تزيده سوءًا."],
-      ["10. علامات التحذير والأسباب", "منها ضغط الأصدقاء، الضغوط، الوحدة، الفضول، إهمال المسؤوليات، والانزعاج عند المنع."],
-      ["11. الوقاية والتعافي ودعم الآخرين", "الاعتراف، طلب المساعدة المتخصصة، عدم التوقف المفاجئ عن المواد الخطرة دون إشراف طبي، ودعم المصاب دون سخرية."],
-      ["12. مفاهيم خاطئة ورسائل ومصادر", "يستند المحتوى إلى أطر منظمة الصحة العالمية (WHO) والمعهد الوطني لتعاطي المخدرات (NIDA) ومراكز السيطرة على الأمراض (CDC)."]
+    const PRESENTATION_SLIDES = [
+      { title: 'أهلًا بك في مكان آمن تمامًا', badge: 'سرية تامة 100%', text: 'قبل أن نبدأ، أريدك أن تطمئن تمامًا: جميع معلوماتك الشخصية وردودك محمية بشدة، ولن يطّلع عليها أي شخص غير المعالج المسؤول لمتابعتك في سرية تامة.', visual: 'shield' },
+      { title: 'ما هو الإدمان حقًا؟', badge: 'فهم المشكلة', text: 'الإدمان ليس مجرد تدخين أو مواد مخدرة، بل هو حالة يفقد فيها الإنسان قدرًا من السيطرة على مادة أو سلوك معين، ويستمر فيه رغم تأثيره السلبي على صحته ودراسته وحياته.', visual: 'brain' },
+      { title: 'هل الإدمان ضعف في الشخصية؟', badge: 'حقيقة علمية', text: 'لا أبدًا! اضطرابات الإدمان مشكلات صحية معقدة تتداخل فيها عوامل نفسية وبيولوجية واجتماعية. لا يصح أبدًا أن نشعر بالخجل، والأهم أن التعافي ممكن دائمًا.', visual: 'hope' },
+      { title: 'أنواع الإدمان الثمانية', badge: 'موسوعة مصغرة', text: 'قد يأخذ الإدمان أشكالًا متعددة، منها: التدخين، الكحول، المخدرات، الاستخدام المفرط للهاتف، الألعاب الإلكترونية، المحتوى الإباحي، العادة السرية عند فقدان السيطرة، والقمار.', visual: 'types' },
+      { title: 'الأضرار التي لا نراها أحيانًا', badge: 'انتبه لنفسك', text: 'لا تتوقف الأضرار عند الجسد فقط؛ بل تمتد إلى النوم، التركيز الدراسي، القلق والتوتر، العلاقات مع الأسرة والأصدقاء، وأحيانًا الخسائر المالية الكبيرة كما في القمار.', visual: 'harms' },
+      { title: 'تجربة تفاعلية: ماذا تفعل السجائر بالرئة؟', badge: 'تفاعل الآن', text: 'اضغط على الزر بالأسفل لمحاكاة تدخين السجائر وشاهد بنفسك كيف تتغير الرئتان تدريجيًا مع تراكم السموم والقطران.', visual: 'lung_sim' }
     ];
 
-    const views = [
-      "viewRole", "viewDailyQuote", "viewRegister", "viewStory",
-      "viewStatus", "viewNonAddicted", "viewAddictionType", "viewQuestions",
-      "viewDone", "viewAdmin"
+    const ENCYCLOPEDIA_SECTIONS = [
+      { num: '01', title: 'مقدمة عن الإدمان', html: `<h4 class="text-lg font-extrabold text-purple-300 mb-3">ما هو الإدمان؟</h4><p class="text-sm text-slate-200 leading-relaxed mb-4">الإدمان هو حالة يفقد فيها الشخص قدرًا من السيطرة على استخدام مادة معينة أو ممارسة سلوك معين، ويستمر فيه رغم تأثيره السلبي على حياته وصحته وعلاقاته ومسؤولياته.</p><div class="bg-purple-950/40 border border-purple-500/25 rounded-xl p-4 mb-3"><h5 class="font-bold text-white mb-1">هل الإدمان ضعف في الشخصية؟</h5><p class="text-xs sm:text-sm text-slate-300">لا. اضطرابات الإدمان مشكلات صحية معقدة تتداخل فيها عوامل نفسية وبيولوجية واجتماعية وبيئية.</p></div><div class="bg-emerald-950/30 border border-emerald-500/25 rounded-xl p-4"><h5 class="font-bold text-emerald-300 mb-1">هل يمكن التعافي؟</h5><p class="text-xs sm:text-sm text-slate-300">نعم، التعافي ممكن، وقد يحتاج إلى دعم أسري وعلاج طبي أو نفسي متخصص.</p></div>` },
+      { num: '02', title: 'أنواع الإدمان', html: `<h4 class="text-lg font-extrabold text-purple-300 mb-3">الأنواع الثمانية</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${ADDICTION_TYPES.map(t => `<div class="bg-white/5 border border-purple-500/15 rounded-xl p-3"><div class="text-xl mb-1">${t.icon}</div><div class="font-bold text-white text-sm">${t.title}</div><div class="text-xs text-slate-300 mt-1">${t.desc}</div></div>`).join('')}</div>` },
+      { num: '03', title: 'أضرار الإدمان', html: `<h4 class="text-lg font-extrabold text-purple-300 mb-3">أضرار الإدمان</h4><ul class="space-y-3 text-xs sm:text-sm text-slate-200"><li class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-300 block mb-1">الصحية:</strong>المخ، النوم، التركيز، القلب والرئة، المناعة.</li><li class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-300 block mb-1">النفسية:</strong>القلق، التوتر، العزلة، الذنب.</li><li class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-300 block mb-1">الاجتماعية والدراسية والمالية:</strong>تراجع المستوى الدراسي، الخلافات، والديون.</li></ul>` },
+      { num: '04', title: 'الأضرار حسب النوع', html: `<h4 class="text-lg font-extrabold text-purple-300 mb-3">تفاصيل كل نوع</h4><p class="text-xs sm:text-sm text-slate-200 leading-relaxed">تختلف المخاطر من التدخين والكحول والمخدرات إلى الهاتف والألعاب والمحتوى الإباحي والعادة السرية والقمار. العادة السرية سلوك شائع ولا تسبب العقم أو العمى، وتُقيّم عند فقدان السيطرة.</p>` },
+      { num: '05', title: 'علامات التحذير', html: `<p class="text-sm text-slate-200">فقدان السيطرة، إهمال الدراسة، الانعزال، اضطراب النوم، والانزعاج عند المنع.</p>` },
+      { num: '06', title: 'أسباب الإدمان', html: `<p class="text-sm text-slate-200">ضغط الأصدقاء، الضغوط النفسية، الوحدة والفراغ، الفضول، العوامل الأسرية والبيولوجية.</p>` },
+      { num: '07', title: 'الوقاية', html: `<p class="text-sm text-slate-200">تنظيم الوقت، قول لا للضغوط، النوم المنتظم، وطلب الدعم مبكرًا.</p>` },
+      { num: '08', title: 'التعافي والعلاج', html: `<p class="text-sm text-slate-200">الاعتراف، التقييم المتخصص، الخطة العلاجية، والمتابعة. تنبيه: لا توقف مفاجئ لمواد خطرة دون إشراف طبي.</p>` },
+      { num: '09', title: 'مساعدة الآخرين', html: `<p class="text-sm text-slate-200">الاستماع دون سخرية، حفظ السر، والتشجيع على مختص.</p>` },
+      { num: '10', title: 'مفاهيم خاطئة', html: `<p class="text-sm text-slate-200">الإدمان ليس ضعف شخصية، والتعافي ممكن.</p>` },
+      { num: '11', title: 'رسائل توعوية', html: `<p class="text-sm text-slate-200">أنت تستحق حياة أفضل، ولا تخجل من طلب المساعدة.</p>` },
+      { num: '12', title: 'المصادر الطبية', html: `<p class="text-sm text-slate-200">WHO، NIDA، CDC.</p>` }
     ];
 
-    function showView(id) {
-      views.forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id));
+    function guideCharacterSVG(sizeClass = 'w-28 h-28') {
+      return `<div class="relative ${sizeClass} mx-auto flex items-center justify-center shrink-0"><div class="absolute inset-0 rounded-full bg-purple-600/35 blur-xl animate-glow"></div><svg class="relative w-full h-full animate-float" viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="52" stroke="#A855F7" stroke-width="2" stroke-dasharray="6 4" opacity="0.7"/><path d="M26 104C26 84 40 74 60 74C80 74 94 84 94 104" fill="#5B21B6"/><circle cx="60" cy="48" r="22" fill="#1E1B2E" stroke="#A855F7" stroke-width="2.5"/><circle cx="52" cy="46" r="3" fill="#E9D5FF"/><circle cx="68" cy="46" r="3" fill="#E9D5FF"/><path d="M52 55C54.5 58.5 65.5 58.5 68 55" stroke="#C084FC" stroke-width="2.5" stroke-linecap="round"/><circle class="animate-wave" cx="94" cy="70" r="6" fill="#A855F7"/></svg></div>`;
     }
 
-    function calcAge(birthDateStr) {
-      if (!birthDateStr) return "-";
-      const b = new Date(birthDateStr);
-      const now = new Date();
-      let age = now.getFullYear() - b.getFullYear();
-      const m = now.getMonth() - b.getMonth();
-      if (m < 0 || (m === 0 && now.getDate() < b.getDate())) age--;
-      return age >= 0 ? age : "-";
+    function getLungSVG(damageLevel) {
+      const colors = ['#F472B6','#E879A9','#D67B9B','#BE778C','#A16E7D','#83626C','#675359','#4D4044','#382F32','#262022','#171415'];
+      const fill = colors[Math.min(10, Math.max(0, damageLevel))];
+      const spotOpacity = Math.min(0.9, damageLevel * 0.1);
+      return `<svg class="w-48 h-44 mx-auto" viewBox="0 0 200 180" fill="none"><path d="M94 16H106V68H94V16Z" fill="#CBD5E1" opacity="0.8"/><path class="lung-tissue" d="M88 60C68 58 34 74 30 120C28 148 48 164 68 158C86 152 90 128 88 60Z" fill="${fill}" stroke="#A855F7" stroke-opacity="0.3" stroke-width="2"/><path class="lung-tissue" d="M112 60C132 58 166 74 170 120C172 148 152 164 132 158C114 152 110 128 112 60Z" fill="${fill}" stroke="#A855F7" stroke-opacity="0.3" stroke-width="2"/><g fill="#09090B" opacity="${spotOpacity}"><circle cx="58" cy="106" r="8"/><circle cx="48" cy="132" r="10"/><circle cx="142" cy="104" r="9"/><circle cx="150" cy="134" r="11"/></g></svg>`;
     }
 
-    function renderDailyQuote(studentName = "") {
-      const day = new Date().getDate();
-      const idx = Math.min(Math.max(day - 1, 0), 30);
-      document.getElementById("quoteDayLabel").textContent = `اليوم ${day} من الشهر`;
-      document.getElementById("dailyQuoteText").textContent = QUOTES_31[idx];
-      document.getElementById("studentWelcome").textContent = studentName ? `أهلًا بك يا ${studentName}` : "";
+    function calculateAge(birthDateStr) {
+      if (!birthDateStr) return '-';
+      const dob = new Date(birthDateStr);
+      if (isNaN(dob)) return '-';
+      return Math.max(0, Math.floor((Date.now() - dob.getTime()) / (1000 * 60 * 60 * 24 * 365.25)));
     }
 
-    const STORAGE_KEY = "school_5819c_student_id";
-    const STORAGE_NAME_KEY = "school_5819c_student_name";
-
-    let currentStudentId = localStorage.getItem(STORAGE_KEY) || null;
-    let selectedAddictionType = "";
-    let qIndex = 0;
-    let answersMap = {};
-    let sceneIndex = 0;
-    let typingTimer = null;
-    let fullSceneText = "";
-    let puffs = 0;
-
-    function boot() {
-      if (currentStudentId) {
-        renderDailyQuote(localStorage.getItem(STORAGE_NAME_KEY) || "");
-        showView("viewDailyQuote");
-      } else {
-        showView("viewRole");
-      }
-    }
-
-    document.getElementById("chooseStudent").addEventListener("click", () => showView("viewRegister"));
-    document.getElementById("chooseAdmin").addEventListener("click", () => {
-      document.getElementById("adminPassBox").classList.remove("hidden");
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('pwaInstallBtn')?.classList.remove('hidden');
     });
 
-    document.getElementById("submitAdminPass").addEventListener("click", async () => {
-      const pass = document.getElementById("adminPass").value.trim();
-      const err = document.getElementById("adminErr");
-      if (pass !== "mi56842356") {
-        err.textContent = "كلمة السر غير صحيحة.";
-        return;
-      }
-      err.textContent = "";
-      showView("viewAdmin");
-      await loadAdminStudents();
-    });
-
-    document.getElementById("btnSwitchRole").addEventListener("click", () => {
-      document.getElementById("adminPassBox").classList.add("hidden");
-      showView("viewRole");
-    });
-
-    document.getElementById("resetLocalStudent").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(STORAGE_NAME_KEY);
-      currentStudentId = null;
-      showView("viewRole");
-    });
-
-    document.getElementById("btnSaveStudent").addEventListener("click", async () => {
-      const name = document.getElementById("stName").value.trim();
-      const phone = document.getElementById("stPhone").value.trim();
-      const birthDate = document.getElementById("stBirth").value;
-      const statusEl = document.getElementById("regStatus");
-      if (name.length < 2 || phone.length < 6 || !birthDate) {
-        statusEl.textContent = "يرجى إدخال الاسم ورقم الهاتف وتاريخ الميلاد بشكل صحيح.";
-        return;
-      }
-      const id = "st_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-      try {
-        await setDoc(doc(db, "students", id), {
-          name, phone, birthDate,
-          age: calcAge(birthDate),
-          status: "pending",
-          createdAt: serverTimestamp()
-        });
-        currentStudentId = id;
-        localStorage.setItem(STORAGE_KEY, id);
-        localStorage.setItem(STORAGE_NAME_KEY, name);
-        sceneIndex = 0;
-        puffs = 0;
-        showView("viewStory");
-        renderScene();
-      } catch (e) {
-        statusEl.textContent = "تعذر الحفظ في قاعدة البيانات: " + e.message;
-      }
-    });
-
-    function typeText(el, text) {
-      clearInterval(typingTimer);
-      el.textContent = "";
-      fullSceneText = text;
-      let i = 0;
-      typingTimer = setInterval(() => {
-        el.textContent += text.charAt(i);
-        i++;
-        if (i >= text.length) clearInterval(typingTimer);
-      }, 22);
-    }
-
-    function renderScene() {
-      const sc = STORY_SCENES[sceneIndex];
-      document.getElementById("storyTitle").textContent = sc.title;
-      document.getElementById("storyProgress").textContent = `المشهد ${sceneIndex + 1} من ${STORY_SCENES.length}`;
-      document.getElementById("lungInteractive").classList.toggle("hidden", !sc.lung);
-      typeText(document.getElementById("storyText"), sc.text);
-    }
-
-    document.getElementById("storyStage").addEventListener("click", (e) => {
-      if (e.target.closest("#lungInteractive")) return;
-      const el = document.getElementById("storyText");
-      if (el.textContent.length < fullSceneText.length) {
-        clearInterval(typingTimer);
-        el.textContent = fullSceneText;
-        return;
-      }
-      if (sceneIndex < STORY_SCENES.length - 1) {
-        sceneIndex++;
-        renderScene();
-      } else {
-        showView("viewStatus");
-      }
-    });
-
-    document.getElementById("btnPuffLung").addEventListener("click", () => {
-      puffs = Math.min(puffs + 1, 10);
-      document.getElementById("puffCount").textContent = puffs;
-      const colors = ["#f472b6","#e879f9","#c084fc","#9ca3af","#6b7280","#4b5563","#374151","#27272a","#1f2937","#111827","#09090b"];
-      const c = colors[puffs];
-      document.getElementById("lungLeft").setAttribute("fill", c);
-      document.getElementById("lungRight").setAttribute("fill", c);
-      document.getElementById("lungNote").textContent =
-        puffs >= 6 ? "تحذير: تراكم القطران والسموم يضعف كفاءة الرئتين ويزيد خطر الأمراض المزمنة." : "استمر في الضغط لمتابعة التغير التدريجي.";
-    });
-
-    document.getElementById("skipToStatus").addEventListener("click", () => showView("viewStatus"));
-
-    document.getElementById("chooseNonAddicted").addEventListener("click", async () => {
-      if (currentStudentId) {
-        await updateDoc(doc(db, "students", currentStudentId), { status: "non_addicted" }).catch(() => {});
-      }
-      showView("viewNonAddicted");
-    });
-
-    document.getElementById("finishNonAddicted").addEventListener("click", () => {
-      renderDailyQuote(localStorage.getItem(STORAGE_NAME_KEY) || "");
-      showView("viewDailyQuote");
-    });
-
-    document.getElementById("chooseAddicted").addEventListener("click", () => {
-      const box = document.getElementById("addictionTypesList");
-      box.innerHTML = "";
-      ADDICTION_TYPES.forEach(t => {
-        const btn = document.createElement("button");
-        btn.className = "btn-ghost";
-        btn.style.padding = "14px";
-        btn.textContent = t;
-        btn.addEventListener("click", async () => {
-          selectedAddictionType = t;
-          answersMap = {};
-          qIndex = 0;
-          if (currentStudentId) {
-            await updateDoc(doc(db, "students", currentStudentId), {
-              status: "addicted",
-              addictionType: t
-            }).catch(() => {});
-          }
-          showView("viewQuestions");
-          renderQuestion();
-        });
-        box.appendChild(btn);
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
-      showView("viewAddictionType");
-    });
-
-    function renderQuestion() {
-      const item = QUESTIONS[qIndex];
-      document.getElementById("qCounter").textContent = `السؤال ${qIndex + 1} من ${QUESTIONS.length}`;
-      document.getElementById("qTypeBadge").textContent = selectedAddictionType;
-      document.getElementById("qText").textContent = item.q;
-      const optsBox = document.getElementById("qOptions");
-      optsBox.innerHTML = "";
-      const btnNext = document.getElementById("btnNextQ");
-      btnNext.disabled = !answersMap[qIndex];
-      btnNext.textContent = qIndex === QUESTIONS.length - 1 ? "إرسال الإجابات" : "التالي";
-
-      item.opts.forEach(opt => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "opt-btn" + (answersMap[qIndex] === opt ? " selected" : "");
-        b.textContent = opt;
-        b.addEventListener("click", () => {
-          answersMap[qIndex] = opt;
-          renderQuestion();
-        });
-        optsBox.appendChild(b);
-      });
-
-      const enc = document.getElementById("qEncouragement");
-      if (qIndex > 0 && qIndex % 4 === 0) {
-        enc.classList.remove("hidden");
-        enc.textContent = "كويس إنك بتاخد خطوة شجاعة، وخليك محافظ على نفسك وكمل وإحنا معاك في ضهرك.";
-      } else {
-        enc.classList.add("hidden");
-      }
     }
 
-    document.getElementById("btnNextQ").addEventListener("click", async () => {
-      if (!answersMap[qIndex]) return;
-      if (qIndex < QUESTIONS.length - 1) {
-        qIndex++;
-        renderQuestion();
-      } else {
-        if (currentStudentId) {
-          await updateDoc(doc(db, "students", currentStudentId), {
-            status: "addicted",
-            addictionType: selectedAddictionType,
-            duration: answersMap[0] || "-",
-            answers: answersMap
-          }).catch(() => {});
+    const app = {
+      state: {
+        view: 'role',
+        student: null,
+        slideIndex: 0,
+        isTyping: false,
+        typeTimer: null,
+        lungDamage: 0,
+        currentQIndex: 0,
+        answers: {},
+        selectedAddiction: '',
+        activeEncIdx: 0
+      },
+
+      init() {
+        initFirebase();
+        this.renderEncyclopediaTabs();
+        this.selectEncSection(0);
+        const saved = localStorage.getItem('maha_student_record');
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.name && parsed.completed) {
+              this.state.student = parsed;
+              this.state.view = 'daily_quote';
+              this.render();
+              return;
+            }
+          } catch (e) {}
         }
-        showView("viewDone");
-      }
-    });
+        this.state.view = 'role';
+        this.render();
+      },
 
-    document.getElementById("goDailyAfterDone").addEventListener("click", () => {
-      renderDailyQuote(localStorage.getItem(STORAGE_NAME_KEY) || "");
-      showView("viewDailyQuote");
-    });
+      async installPWA() {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        document.getElementById('pwaInstallBtn')?.classList.add('hidden');
+      },
 
-    async function loadAdminStudents() {
-      const tbody = document.getElementById("adminTableBody");
-      const statusEl = document.getElementById("adminStatus");
-      tbody.innerHTML = "";
-      statusEl.textContent = "جاري تحميل البيانات...";
-      try {
-        const snap = await getDocs(collection(db, "students"));
-        if (snap.empty) {
-          statusEl.textContent = "لا توجد سجلات حتى الآن.";
+      toast(msg, icon = '✨') {
+        const box = document.getElementById('toastBox');
+        document.getElementById('toastMessage').textContent = msg;
+        document.getElementById('toastIcon').textContent = icon;
+        box.classList.remove('hidden');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+      },
+
+      handleHeaderLogoClick() {
+        this.state.view = (this.state.student && this.state.student.completed) ? 'daily_quote' : 'role';
+        this.render();
+      },
+
+      openEncyclopedia() { document.getElementById('encyclopediaModal').classList.remove('hidden'); },
+      closeEncyclopedia() { document.getElementById('encyclopediaModal').classList.add('hidden'); },
+      closeStudentDetail() { document.getElementById('studentDetailModal').classList.add('hidden'); },
+
+      renderEncyclopediaTabs() {
+        const el = document.getElementById('encTabs');
+        el.innerHTML = ENCYCLOPEDIA_SECTIONS.map((s, idx) => `
+          <button onclick="app.selectEncSection(${idx})" id="encTab-${idx}" class="shrink-0 text-right px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border border-transparent hover:bg-purple-600/20">
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-600/30 text-purple-200">${s.num}</span>
+            <span>${s.title}</span>
+          </button>
+        `).join('');
+      },
+
+      selectEncSection(idx) {
+        this.state.activeEncIdx = idx;
+        ENCYCLOPEDIA_SECTIONS.forEach((_, i) => {
+          const btn = document.getElementById(`encTab-${i}`);
+          if (!btn) return;
+          btn.className = i === idx
+            ? 'shrink-0 text-right px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-purple-600/35 border border-purple-400/50 text-white'
+            : 'shrink-0 text-right px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border border-transparent text-slate-300 hover:bg-purple-600/20';
+        });
+        document.getElementById('encContent').innerHTML = ENCYCLOPEDIA_SECTIONS[idx].html;
+      },
+
+      go(view) {
+        clearInterval(this.state.typeTimer);
+        this.state.view = view;
+        this.render();
+      },
+
+      render() {
+        const root = document.getElementById('appRoot');
+        switch (this.state.view) {
+          case 'role': root.innerHTML = this.viewRole(); break;
+          case 'admin_login': root.innerHTML = this.viewAdminLogin(); break;
+          case 'admin_dash': root.innerHTML = this.viewAdminDash(); this.bindAdminData(); break;
+          case 'register': root.innerHTML = this.viewRegister(); break;
+          case 'presentation':
+            root.innerHTML = this.viewPresentation();
+            this.startTypewriter(PRESENTATION_SLIDES[this.state.slideIndex].text);
+            break;
+          case 'status': root.innerHTML = this.viewStatus(); break;
+          case 'non_addicted_done': root.innerHTML = this.viewNonAddictedDone(); break;
+          case 'addiction_select': root.innerHTML = this.viewAddictionSelect(); break;
+          case 'questions': root.innerHTML = this.viewQuestions(); break;
+          case 'thank_you': root.innerHTML = this.viewThankYou(); break;
+          case 'daily_quote': root.innerHTML = this.viewDailyQuote(); break;
+        }
+      },
+
+      viewRole() {
+        return `<div class="w-full max-w-2xl mx-auto text-center animate-fade-up">${guideCharacterSVG('w-28 h-28 mb-4')}<h2 class="text-2xl sm:text-3xl font-black text-white mb-2">أهلًا بك في المنصة</h2><p class="text-sm sm:text-base text-purple-200/85 mb-8">هل أنت أدمن أم طالب؟</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><button onclick="app.go('register')" class="glass-card glass-card-hover rounded-3xl p-7 text-center group"><div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-600 to-fuchsia-600 flex items-center justify-center text-3xl">🎓</div><div class="text-xl font-extrabold text-white mb-1">طالب</div><div class="text-xs text-slate-300">ابدأ تجربة التوعية التفاعلية والدعم السري</div></button><button onclick="app.go('admin_login')" class="glass-card glass-card-hover rounded-3xl p-7 text-center group"><div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-slate-700 to-purple-800 flex items-center justify-center text-3xl">🛡️</div><div class="text-xl font-extrabold text-white mb-1">أدمن</div><div class="text-xs text-slate-300">لوحة متابعة الحالات والإجابات للمسؤول</div></button></div></div>`;
+      },
+
+      viewAdminLogin() {
+        return `<div class="w-full max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-8 animate-fade-up"><div class="text-center mb-6"><div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-purple-600/25 border border-purple-400/40 flex items-center justify-center text-2xl">🔐</div><h2 class="text-xl font-extrabold text-white">دخول المسؤول (أدمن)</h2></div><form onsubmit="app.handleAdminLogin(event)" class="space-y-4"><input id="adminPassInput" type="password" required placeholder="••••••••••" class="w-full rounded-xl bg-black/40 border border-purple-500/30 px-4 py-3 text-white text-center tracking-widest" /><button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-purple-600 to-fuchsia-600 text-white font-extrabold">دخول لوحة التحكم</button><button type="button" onclick="app.go('role')" class="w-full py-2.5 rounded-xl bg-white/5 text-slate-300 text-sm font-bold">رجوع</button></form></div>`;
+      },
+
+      handleAdminLogin(e) {
+        e.preventDefault();
+        if (document.getElementById('adminPassInput').value.trim() === 'mi56842356') {
+          this.toast('تم تسجيل الدخول بنجاح', '🛡️');
+          this.go('admin_dash');
+        } else {
+          this.toast('كلمة المرور غير صحيحة', '⚠️');
+        }
+      },
+
+      viewAdminDash() {
+        return `<div class="w-full animate-fade-up space-y-5"><div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-xl sm:text-2xl font-black text-white">لوحة تحكم المسؤول</h2><button onclick="app.go('role')" class="px-4 py-2 rounded-xl bg-rose-600/20 border border-rose-500/30 text-rose-200 text-xs font-bold">تسجيل الخروج</button></div><div class="grid grid-cols-3 gap-3"><div class="glass-card rounded-2xl p-4 text-center"><div id="statTotal" class="text-2xl sm:text-3xl font-black text-white">0</div><div class="text-xs text-purple-300 mt-1">إجمالي المسجلين</div></div><div class="glass-card rounded-2xl p-4 text-center"><div id="statNonAddicted" class="text-2xl sm:text-3xl font-black text-emerald-400">0</div><div class="text-xs text-slate-300 mt-1">غير مدمن</div></div><div class="glass-card rounded-2xl p-4 text-center"><div id="statAddicted" class="text-2xl sm:text-3xl font-black text-fuchsia-400">0</div><div class="text-xs text-slate-300 mt-1">مدمن</div></div></div><div class="glass-card rounded-3xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-right text-xs sm:text-sm"><thead class="bg-purple-950/50 text-purple-200 border-b border-purple-500/20"><tr><th class="py-3.5 px-4">الاسم</th><th class="py-3.5 px-4">الهاتف</th><th class="py-3.5 px-4">السن</th><th class="py-3.5 px-4">الحالة</th><th class="py-3.5 px-4">النوع / المدة</th><th class="py-3.5 px-4 text-center">إجراء</th></tr></thead><tbody id="adminStudentsTable" class="divide-y divide-white/5"><tr><td colspan="6" class="py-8 text-center text-slate-400">جاري تحميل البيانات...</td></tr></tbody></table></div></div></div>`;
+      },
+
+      bindAdminData() {
+        listenToStudents((list) => {
+          const tbody = document.getElementById('adminStudentsTable');
+          if (!tbody) return;
+          const total = list.length;
+          const addicted = list.filter(s => s.status === 'addicted').length;
+          const nonAdd = list.filter(s => s.status === 'non_addicted').length;
+          document.getElementById('statTotal').textContent = total;
+          document.getElementById('statAddicted').textContent = addicted;
+          document.getElementById('statNonAddicted').textContent = nonAdd;
+
+          if (!list.length) {
+            tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">لا توجد بيانات مسجلة بعد</td></tr>';
+            return;
+          }
+          tbody.innerHTML = list.map((s, i) => {
+            const isAdd = s.status === 'addicted';
+            const dur = s.answers?.q1 || s.duration || '-';
+            return `<tr class="hover:bg-white/5"><td class="py-3 px-4 font-bold">${s.name || '-'}</td><td class="py-3 px-4">${s.phone || '-'}</td><td class="py-3 px-4">${calculateAge(s.birthDate)}</td><td class="py-3 px-4">${isAdd ? '<span class="px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-200 text-xs">مدمن</span>' : (s.status === 'non_addicted' ? '<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-xs">غير مدمن</span>' : '<span class="px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-200 text-xs">قيد الإكمال</span>')}</td><td class="py-3 px-4">${isAdd ? `${s.addictionType || '-'} (${dur})` : '-'}</td><td class="py-3 px-4 text-center">${isAdd ? `<button onclick="app.openStudentDetail(${i})" class="px-3 py-1.5 rounded-lg bg-purple-600/30 border border-purple-400/40 text-purple-100 text-xs font-bold">استعراض</button>` : '-'}</td></tr>`;
+          }).join('');
+        });
+      },
+
+      openStudentDetail(idx) {
+        const s = studentsCache[idx];
+        if (!s) return;
+        document.getElementById('detailModalName').textContent = s.name || 'طالب';
+        document.getElementById('detailModalSub').textContent = `${s.addictionType || ''} — هاتف: ${s.phone || ''}`;
+        const ans = s.answers || {};
+        document.getElementById('detailModalBody').innerHTML = QUESTIONS.map((q, i) => `<div class="bg-white/5 border border-purple-500/15 rounded-xl p-3"><div class="text-xs font-bold text-purple-300">${i + 1}. ${q.text}</div><div class="text-sm text-white mt-1">${ans[q.id] || 'لم يُجب'}</div></div>`).join('');
+        document.getElementById('studentDetailModal').classList.remove('hidden');
+      },
+
+      viewRegister() {
+        return `<div class="w-full max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-8 animate-fade-up"><h2 class="text-xl font-extrabold text-white mb-4 text-center">تسجيل بيانات الطالب</h2><form onsubmit="app.submitRegister(event)" class="space-y-4"><input id="regName" type="text" required placeholder="الاسم الكامل" class="w-full rounded-xl bg-black/40 border border-purple-500/30 px-4 py-3 text-white" /><input id="regPhone" type="tel" required placeholder="رقم الهاتف" class="w-full rounded-xl bg-black/40 border border-purple-500/30 px-4 py-3 text-white" /><input id="regBirth" type="date" required class="w-full rounded-xl bg-black/40 border border-purple-500/30 px-4 py-3 text-white" /><button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-purple-600 to-fuchsia-600 text-white font-extrabold">تم</button></form></div>`;
+      },
+
+      async submitRegister(e) {
+        e.preventDefault();
+        const student = {
+          id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          name: document.getElementById('regName').value.trim(),
+          phone: document.getElementById('regPhone').value.trim(),
+          birthDate: document.getElementById('regBirth').value,
+          status: 'pending',
+          completed: false,
+          createdAt: Date.now()
+        };
+        this.state.student = student;
+        this.state.slideIndex = 0;
+        this.state.lungDamage = 0;
+        await saveStudentRecord(student);
+        this.go('presentation');
+      },
+
+      viewPresentation() {
+        const slide = PRESENTATION_SLIDES[this.state.slideIndex];
+        return `<div onclick="app.handleSlideTap()" class="w-full max-w-2xl mx-auto glass-card rounded-3xl p-6 sm:p-8 cursor-pointer animate-fade-up space-y-5"><div class="flex items-center justify-between text-xs text-purple-300"><span class="px-3 py-1 rounded-full bg-purple-600/25 border border-purple-400/30">${slide.badge}</span><span>${this.state.slideIndex + 1} / ${PRESENTATION_SLIDES.length}</span></div>${guideCharacterSVG('w-24 h-24')}<h2 class="text-xl font-black text-center text-white">${slide.title}</h2><p id="slideTypeText" class="text-base leading-relaxed text-slate-100 min-h-[84px] typing-cursor"></p>${slide.visual === 'lung_sim' ? `<div onclick="event.stopPropagation()" class="bg-black/35 rounded-2xl p-4 text-center space-y-3">${getLungSVG(this.state.lungDamage)}<button type="button" onclick="app.handleLungSim()" class="px-5 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold text-sm">اضغط هنا كأنك تدخن سيجارة (${this.state.lungDamage}/10)</button></div>` : ''}<p class="text-xs text-center text-purple-300/80">اضغط على الشاشة للانتقال للمشهد التالي</p></div>`;
+      },
+
+      startTypewriter(text) {
+        clearInterval(this.state.typeTimer);
+        const el = document.getElementById('slideTypeText');
+        if (!el) return;
+        el.textContent = '';
+        this.state.isTyping = true;
+        let i = 0;
+        this.state.typeTimer = setInterval(() => {
+          el.textContent += text.charAt(i++);
+          if (i >= text.length) {
+            clearInterval(this.state.typeTimer);
+            this.state.isTyping = false;
+            el.classList.remove('typing-cursor');
+          }
+        }, 20);
+      },
+
+      handleSlideTap() {
+        const slide = PRESENTATION_SLIDES[this.state.slideIndex];
+        const el = document.getElementById('slideTypeText');
+        if (this.state.isTyping && el) {
+          clearInterval(this.state.typeTimer);
+          el.textContent = slide.text;
+          el.classList.remove('typing-cursor');
+          this.state.isTyping = false;
           return;
         }
-        statusEl.textContent = `إجمالي المسجلين: ${snap.size}`;
-        snap.forEach(d => {
-          const data = d.data();
-          const tr = document.createElement("tr");
-          const isAdd = data.status === "addicted";
-          tr.innerHTML = `
-            <td>${data.name || "-"}</td>
-            <td>${data.age ?? calcAge(data.birthDate)}</td>
-            <td>${data.phone || "-"}</td>
-            <td><span class="badge ${isAdd ? "badge-warn" : "badge-ok"}">${isAdd ? "مدمن" : (data.status === "non_addicted" ? "غير مدمن" : "قيد الإكمال")}</span></td>
-            <td>${isAdd ? (data.addictionType || "-") : "-"}</td>
-            <td>${isAdd ? (data.duration || (data.answers && data.answers["0"]) || "-") : "-"}</td>
-            <td>${isAdd ? `<button class="btn-ghost" data-id="${d.id}">استعراض</button>` : "-"}</td>
-          `;
-          const btn = tr.querySelector("button[data-id]");
-          if (btn) {
-            btn.addEventListener("click", () => openStudentDetails(data));
-          }
-          tbody.appendChild(tr);
-        });
-      } catch (e) {
-        statusEl.textContent = "تعذر قراءة البيانات (تحقق من صلاحيات Firestore Rules): " + e.message;
+        if (this.state.slideIndex < PRESENTATION_SLIDES.length - 1) {
+          this.state.slideIndex++;
+          this.render();
+        } else {
+          this.go('status');
+        }
+      },
+
+      handleLungSim() {
+        this.state.lungDamage = Math.min(10, this.state.lungDamage + 1);
+        this.render();
+      },
+
+      viewStatus() {
+        return `<div class="w-full max-w-xl mx-auto glass-card rounded-3xl p-7 text-center animate-fade-up space-y-5"><h2 class="text-2xl font-black text-white">هل أنت مدمن بالفعل أم غير مدمن؟</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><button onclick="app.selectStatus('non_addicted')" class="p-6 rounded-2xl bg-emerald-600/20 border border-emerald-400/40 text-emerald-100 font-extrabold text-lg">أنا غير مدمن</button><button onclick="app.selectStatus('addicted')" class="p-6 rounded-2xl bg-purple-600/30 border border-purple-400/50 text-white font-extrabold text-lg">أنا مدمن</button></div></div>`;
+      },
+
+      async selectStatus(status) {
+        this.state.student.status = status;
+        if (status === 'non_addicted') {
+          this.state.student.completed = true;
+          await updateStudentRecord(this.state.student.id, { status: 'non_addicted', completed: true });
+          this.go('non_addicted_done');
+        } else {
+          await updateStudentRecord(this.state.student.id, { status: 'addicted' });
+          this.go('addiction_select');
+        }
+      },
+
+      viewNonAddictedDone() {
+        return `<div class="w-full max-w-xl mx-auto glass-card rounded-3xl p-8 text-center animate-fade-up space-y-4">${guideCharacterSVG('w-24 h-24')}<h2 class="text-2xl font-black text-emerald-300">شاطر جدًا واستمر على كده</h2><p class="text-slate-200 leading-relaxed">أنت على الطريق الصحيح، حافظ على نفسك، وشكرًا لاستخدامك المنصة.</p><button onclick="app.go('daily_quote')" class="px-6 py-3 rounded-xl bg-gradient-to-l from-purple-600 to-fuchsia-600 text-white font-extrabold">عرض مقولة اليوم</button></div>`;
+      },
+
+      viewAddictionSelect() {
+        return `<div class="w-full max-w-2xl mx-auto glass-card rounded-3xl p-6 animate-fade-up space-y-4"><h2 class="text-xl font-black text-white text-center">اختر نوع الإدمان</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${ADDICTION_TYPES.map(t => `<button onclick="app.selectAddiction('${t.id}')" class="p-4 rounded-2xl bg-white/5 hover:bg-purple-600/25 border border-purple-500/25 text-right flex items-center gap-3"><span class="text-2xl">${t.icon}</span><div><div class="font-bold text-white">${t.title}</div><div class="text-xs text-slate-300">${t.desc}</div></div></button>`).join('')}</div></div>`;
+      },
+
+      async selectAddiction(typeId) {
+        this.state.selectedAddiction = typeId;
+        this.state.currentQIndex = 0;
+        this.state.answers = {};
+        this.state.student.addictionType = typeId;
+        await updateStudentRecord(this.state.student.id, { addictionType: typeId });
+        this.go('questions');
+      },
+
+      viewQuestions() {
+        const q = QUESTIONS[this.state.currentQIndex];
+        const showEnc = this.state.currentQIndex > 0 && this.state.currentQIndex % 4 === 0;
+        const encMsg = ENCOURAGEMENTS[Math.floor(this.state.currentQIndex / 4) % ENCOURAGEMENTS.length];
+        return `<div class="w-full max-w-2xl mx-auto glass-card rounded-3xl p-6 sm:p-8 animate-fade-up space-y-4"><div class="flex justify-between text-xs text-purple-300"><span>${this.state.selectedAddiction}</span><span>السؤال ${this.state.currentQIndex + 1} من ${QUESTIONS.length}</span></div>${showEnc ? `<div class="p-4 rounded-2xl bg-purple-600/20 border border-purple-400/40 text-purple-100 text-sm font-bold">${encMsg}</div>` : ''}<h2 class="text-lg sm:text-xl font-black text-white">${q.text}</h2><div class="space-y-2.5">${q.options.map(opt => `<button onclick="app.answerQuestion('${opt.replace(/'/g, "\\'")}')" class="w-full text-right p-3.5 rounded-xl bg-white/5 hover:bg-purple-600/25 border border-purple-500/25 text-sm font-semibold text-white">${opt}</button>`).join('')}</div></div>`;
+      },
+
+      async answerQuestion(opt) {
+        const q = QUESTIONS[this.state.currentQIndex];
+        this.state.answers[q.id] = opt;
+        if (this.state.currentQIndex < QUESTIONS.length - 1) {
+          this.state.currentQIndex++;
+          this.render();
+        } else {
+          const patch = {
+            answers: this.state.answers,
+            duration: this.state.answers.q1 || '-',
+            completed: true
+          };
+          this.state.student = { ...this.state.student, ...patch };
+          await updateStudentRecord(this.state.student.id, patch);
+          this.go('thank_you');
+        }
+      },
+
+      viewThankYou() {
+        return `<div class="w-full max-w-xl mx-auto glass-card rounded-3xl p-8 text-center animate-fade-up space-y-4">${guideCharacterSVG('w-24 h-24')}<h2 class="text-2xl font-black text-white">شكرًا لثقتك فينا</h2><p class="text-slate-200 leading-relaxed">جميع معلوماتك محدش هيعرفها، وسيتم التواصل معك من شخص مسؤول لمتابعة حالتك.</p><button onclick="app.go('daily_quote')" class="px-6 py-3 rounded-xl bg-gradient-to-l from-purple-600 to-fuchsia-600 text-white font-extrabold">الذهاب لمقولة اليوم</button></div>`;
+      },
+
+      viewDailyQuote() {
+        const day = new Date().getDate();
+        const quote = DAILY_QUOTES[(day - 1) % DAILY_QUOTES.length];
+        return `<div class="w-full max-w-xl mx-auto glass-card rounded-3xl p-8 text-center animate-fade-up space-y-5"><span class="px-3 py-1 rounded-full bg-purple-600/25 border border-purple-400/30 text-xs text-purple-200">مقولة اليوم — يوم ${day}</span>${guideCharacterSVG('w-24 h-24')}<p class="text-xl font-extrabold leading-relaxed text-white">${quote}</p><p class="text-xs text-slate-400">أهلًا بك يا ${this.state.student?.name || 'بطل'}</p><button onclick="app.resetStudentSession()" class="px-4 py-2 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">تسجيل بحساب آخر على هذا الجهاز</button></div>`;
+      },
+
+      resetStudentSession() {
+        localStorage.removeItem('maha_student_record');
+        this.state.student = null;
+        this.go('role');
       }
-    }
+    };
 
-    function openStudentDetails(data) {
-      document.getElementById("detailTitle").textContent = `إجابات الطالب: ${data.name || ""}`;
-      const ans = data.answers || {};
-      const rows = QUESTIONS.map((q, i) => `
-        <div style="padding:10px; border-bottom:1px solid var(--border);">
-          <div style="font-weight:700; color:#e9d5ff;">${i + 1}. ${q.q}</div>
-          <div style="margin-top:4px;">${ans[i] ?? ans[String(i)] ?? "لم يُجب"}</div>
-        </div>
-      `).join("");
-      document.getElementById("detailBody").innerHTML = `
-        <p style="margin-bottom:10px; color:var(--muted);">النوع: ${data.addictionType || "-"} | المدة: ${data.duration || "-"}</p>
-        ${rows}
-      `;
-      document.getElementById("detailModal").classList.remove("hidden");
-    }
-
-    document.getElementById("btnRefreshAdmin").addEventListener("click", loadAdminStudents);
-    document.getElementById("closeDetail").addEventListener("click", () => document.getElementById("detailModal").classList.add("hidden"));
-
-    const encContainer = document.getElementById("encSections");
-    ENC_SECTIONS.forEach(([title, body]) => {
-      const div = document.createElement("div");
-      div.style.cssText = "padding:12px; border-bottom:1px solid var(--border);";
-      div.innerHTML = `<div style="font-weight:800; color:#e9d5ff; margin-bottom:4px;">${title}</div><div style="color:var(--muted); line-height:1.7;">${body}</div>`;
-      encContainer.appendChild(div);
-    });
-
-    document.getElementById("btnEncyclopedia").addEventListener("click", () => document.getElementById("encModal").classList.remove("hidden"));
-    document.getElementById("openEncFromQuote").addEventListener("click", () => document.getElementById("encModal").classList.remove("hidden"));
-    document.getElementById("closeEnc").addEventListener("click", () => document.getElementById("encModal").classList.add("hidden"));
-
-    boot();
+    window.app = app;
+    app.init();
   </script>
 </body>
 </html>
