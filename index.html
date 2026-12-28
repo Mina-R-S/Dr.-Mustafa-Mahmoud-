@@ -323,18 +323,288 @@
     ];
 
     const ENCYCLOPEDIA_SECTIONS = [
-      { num: '01', title: 'مقدمة عن الإدمان', html: `<h4 class="text-lg font-extrabold text-purple-300 mb-3">ما هو الإدمان؟</h4><p class="text-sm text-slate-200 leading-relaxed mb-4">الإدمان هو حالة يفقد فيها الشخص قدرًا من السيطرة على استخدام مادة معينة أو ممارسة سلوك معين، ويستمر فيه رغم تأثيره السلبي على حياته وصحته وعلاقاته ومسؤولياته.</p><div class="bg-purple-950/40 border border-purple-500/25 rounded-xl p-4 mb-3"><h5 class="font-bold text-white mb-1">هل الإدمان ضعف في الشخصية؟</h5><p class="text-xs sm:text-sm text-slate-300">لا. اضطرابات الإدمان مشكلات صحية معقدة تتداخل فيها عوامل نفسية وبيولوجية واجتماعية وبيئية.</p></div><div class="bg-emerald-950/30 border border-emerald-500/25 rounded-xl p-4"><h5 class="font-bold text-emerald-300 mb-1">هل يمكن التعافي؟</h5><p class="text-xs sm:text-sm text-slate-300">نعم، التعافي ممكن، وقد يحتاج إلى دعم أسري وعلاج طبي أو نفسي متخصص.</p></div>` },
-      { num: '02', title: 'أنواع الإدمان', html: `<h4 class="text-lg font-extrabold text-purple-300 mb-3">الأنواع الثمانية</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${ADDICTION_TYPES.map(t => `<div class="bg-white/5 border border-purple-500/15 rounded-xl p-3"><div class="text-xl mb-1">${t.icon}</div><div class="font-bold text-white text-sm">${t.title}</div><div class="text-xs text-slate-300 mt-1">${t.desc}</div></div>`).join('')}</div>` },
-      { num: '03', title: 'أضرار الإدمان', html: `<h4 class="text-lg font-extrabold text-purple-300 mb-3">أضرار الإدمان</h4><ul class="space-y-3 text-xs sm:text-sm text-slate-200"><li class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-300 block mb-1">الصحية:</strong>المخ، النوم، التركيز، القلب والرئة، المناعة.</li><li class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-300 block mb-1">النفسية:</strong>القلق، التوتر، العزلة، الذنب.</li><li class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-300 block mb-1">الاجتماعية والدراسية والمالية:</strong>تراجع المستوى الدراسي، الخلافات، والديون.</li></ul>` },
-      { num: '04', title: 'الأضرار حسب النوع', html: `<h4 class="text-lg font-extrabold text-purple-300 mb-3">تفاصيل كل نوع</h4><p class="text-xs sm:text-sm text-slate-200 leading-relaxed">تختلف المخاطر من التدخين والكحول والمخدرات إلى الهاتف والألعاب والمحتوى الإباحي والعادة السرية والقمار. العادة السرية سلوك شائع ولا تسبب العقم أو العمى، وتُقيّم عند فقدان السيطرة.</p>` },
-      { num: '05', title: 'علامات التحذير', html: `<p class="text-sm text-slate-200">فقدان السيطرة، إهمال الدراسة، الانعزال، اضطراب النوم، والانزعاج عند المنع.</p>` },
-      { num: '06', title: 'أسباب الإدمان', html: `<p class="text-sm text-slate-200">ضغط الأصدقاء، الضغوط النفسية، الوحدة والفراغ، الفضول، العوامل الأسرية والبيولوجية.</p>` },
-      { num: '07', title: 'الوقاية', html: `<p class="text-sm text-slate-200">تنظيم الوقت، قول لا للضغوط، النوم المنتظم، وطلب الدعم مبكرًا.</p>` },
-      { num: '08', title: 'التعافي والعلاج', html: `<p class="text-sm text-slate-200">الاعتراف، التقييم المتخصص، الخطة العلاجية، والمتابعة. تنبيه: لا توقف مفاجئ لمواد خطرة دون إشراف طبي.</p>` },
-      { num: '09', title: 'مساعدة الآخرين', html: `<p class="text-sm text-slate-200">الاستماع دون سخرية، حفظ السر، والتشجيع على مختص.</p>` },
-      { num: '10', title: 'مفاهيم خاطئة', html: `<p class="text-sm text-slate-200">الإدمان ليس ضعف شخصية، والتعافي ممكن.</p>` },
-      { num: '11', title: 'رسائل توعوية', html: `<p class="text-sm text-slate-200">أنت تستحق حياة أفضل، ولا تخجل من طلب المساعدة.</p>` },
-      { num: '12', title: 'المصادر الطبية', html: `<p class="text-sm text-slate-200">WHO، NIDA، CDC.</p>` }
+      {
+        num: '01',
+        title: 'مقدمة عن الإدمان',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">ما هو الإدمان؟</h4>
+          <p class="text-sm text-slate-200 leading-relaxed mb-4">الإدمان هو حالة يفقد فيها الشخص قدرًا من السيطرة على استخدام مادة معينة أو ممارسة سلوك معين، ويستمر فيه رغم تأثيره السلبي على حياته وصحته وعلاقاته ومسؤولياته. ليس كل استخدام متكرر إدمانًا، وليس كل شخص يواجه مشكلة يستطيع التوقف عنها بمجرد اتخاذ القرار. لذلك فإن فهم المشكلة وطلب المساعدة خطوتان مهمتان.</p>
+          <div class="bg-purple-950/40 border border-purple-500/25 rounded-xl p-4 mb-3">
+            <h5 class="font-bold text-white mb-1">هل الإدمان ضعف في الشخصية؟</h5>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">لا. اضطرابات الإدمان مشكلات صحية معقدة تتداخل فيها عوامل نفسية وبيولوجية واجتماعية وبيئية، ولا يصح وصف المصاب بأنه ضعيف أو سيئ.</p>
+          </div>
+          <div class="bg-emerald-950/30 border border-emerald-500/25 rounded-xl p-4">
+            <h5 class="font-bold text-emerald-300 mb-1">هل يمكن التعافي؟</h5>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">نعم، التعافي ممكن، وقد يحتاج إلى دعم أسري وعلاج طبي أو نفسي متخصص، وتختلف خطة المساعدة حسب نوع المشكلة وشدتها.</p>
+          </div>
+        `
+      },
+      {
+        num: '02',
+        title: 'أنواع الإدمان',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">الأنواع الثمانية التي يتناولها الموقع</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-white/5 border border-purple-500/15 rounded-xl p-3">
+              <div class="font-bold text-white mb-1">🚬 إدمان التدخين والنيكوتين</div>
+              <p class="text-slate-300">الاعتماد على النيكوتين الموجود في السجائر وبعض المنتجات الأخرى، وصعوبة التحكم في استخدامها أو التوقف عنها.</p>
+            </div>
+            <div class="bg-white/5 border border-purple-500/15 rounded-xl p-3">
+              <div class="font-bold text-white mb-1">🍷 اضطراب استخدام الكحول</div>
+              <p class="text-slate-300">نمط من تناول الكحول يصعب التحكم فيه ويستمر رغم أضراره الصحية والاجتماعية.</p>
+            </div>
+            <div class="bg-white/5 border border-purple-500/15 rounded-xl p-3">
+              <div class="font-bold text-white mb-1">⚠️ اضطراب استخدام المخدرات</div>
+              <p class="text-slate-300">الاعتماد على مواد تؤثر في الدماغ والسلوك، وقد ينتج عنه أضرار صحية ونفسية واجتماعية خطيرة.</p>
+            </div>
+            <div class="bg-white/5 border border-purple-500/15 rounded-xl p-3">
+              <div class="font-bold text-white mb-1">📱 الاستخدام المفرط للهاتف</div>
+              <p class="text-slate-300">الانشغال المستمر بالهاتف بصورة تؤثر على النوم والتركيز والدراسة والعلاقات.</p>
+            </div>
+            <div class="bg-white/5 border border-purple-500/15 rounded-xl p-3">
+              <div class="font-bold text-white mb-1">🎮 اضطراب الألعاب الإلكترونية</div>
+              <p class="text-slate-300">فقدان السيطرة على اللعب وتقديمه على الأنشطة والمسؤوليات الأخرى رغم الأضرار.</p>
+            </div>
+            <div class="bg-white/5 border border-purple-500/15 rounded-xl p-3">
+              <div class="font-bold text-white mb-1">🔒 الاستخدام القهري للمحتوى الإباحي</div>
+              <p class="text-slate-300">الانشغال بمشاهدة محتوى جنسي بصورة يصعب التحكم فيها وتؤثر على الحياة اليومية.</p>
+            </div>
+            <div class="bg-white/5 border border-purple-500/15 rounded-xl p-3">
+              <div class="font-bold text-white mb-1">🧠 السلوك الجنسي الفردي (العادة السرية)</div>
+              <p class="text-slate-300">لا يُعد تكرار العادة السرية وحده إدمانًا. تكون الحاجة إلى التقييم عندما يصبح السلوك خارج السيطرة ويؤثر بصورة مستمرة على الحياة.</p>
+            </div>
+            <div class="bg-white/5 border border-purple-500/15 rounded-xl p-3">
+              <div class="font-bold text-white mb-1">🎲 اضطراب القمار</div>
+              <p class="text-slate-300">صعوبة السيطرة على المراهنة والاستمرار فيها رغم الخسائر والمشكلات المترتبة عليها.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: '03',
+        title: 'أضرار الإدمان',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">أضرار الإدمان على الإنسان</h4>
+          <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">هذا من أهم أقسام الموقع؛ لأنه يوضح أن الأضرار لا تتوقف عند الشخص نفسه، بل قد تمتد إلى أسرته ودراسته ومستقبله.</p>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-200">
+            <li class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-purple-300 block mb-1">3.1 الأضرار الصحية والجسدية:</strong>
+              التأثير السلبي على وظائف المخ والجهاز العصبي، اضطرابات النوم والإرهاق المستمر، ضعف التركيز والانتباه، زيادة احتمالية الإصابة بأمراض القلب والرئة مع التدخين، ضعف الصحة العامة والمناعة، احتمالية حدوث تسمم أو جرعة زائدة مع بعض المواد المخدرة، وإهمال التغذية والنشاط البدني. التبغ مثلًا يرتبط بأمراض القلب والسكتات الدماغية وأمراض الرئة والسرطان، ولا يوجد شكل آمن من استخدامه.
+            </li>
+            <li class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-purple-300 block mb-1">3.2 الأضرار النفسية:</strong>
+              زيادة القلق والتوتر، تقلبات الحالة المزاجية، الشعور بالعزلة والوحدة، صعوبة التحكم في الاندفاعات، انخفاض القدرة على الاستمتاع بالأنشطة الطبيعية، الشعور بالذنب أو الضيق نتيجة فقدان السيطرة، واحتمال وجود مشكلات نفسية أخرى تحتاج إلى تقييم وعلاج.
+            </li>
+            <li class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-purple-300 block mb-1">3.3 الأضرار الاجتماعية:</strong>
+              ضعف التواصل مع الأسرة، الابتعاد عن الأصدقاء والأنشطة الاجتماعية، فقدان ثقة المحيطين بالشخص، زيادة الخلافات والمشكلات الأسرية، وإهمال العلاقات والمسؤوليات.
+            </li>
+            <li class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-purple-300 block mb-1">3.4 الأضرار الدراسية والمستقبلية:</strong>
+              انخفاض التركيز والتحصيل الدراسي، تأجيل الواجبات والمهام، الغياب أو عدم الالتزام، ضياع الوقت والفرص التعليمية، والتأثير على القدرة على تحقيق الأهداف المستقبلية.
+            </li>
+            <li class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-purple-300 block mb-1">3.5 الأضرار المالية:</strong>
+              إنفاق الأموال بصورة غير محسوبة، تراكم الديون في بعض الحالات، إهدار الأموال على سلوكيات متكررة، والتأثير على احتياجات الشخص وأسرته. ويظهر ذلك بصورة واضحة في القمار؛ فقد يؤدي إلى خسائر مالية ومشكلات أسرية ونفسية حتى قبل الوصول إلى مرحلة اضطراب القمار.
+            </li>
+          </ul>
+        `
+      },
+      {
+        num: '04',
+        title: 'الأضرار حسب النوع',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">أضرار كل نوع بالتفصيل</h4>
+          <div class="space-y-3 text-xs sm:text-sm text-slate-200">
+            <div class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-white block mb-1">4.1 التدخين والنيكوتين:</strong>
+              أمراض القلب والأوعية الدموية، سرطان الرئة وأنواع أخرى من السرطان، أمراض الجهاز التنفسي، الاعتماد على النيكوتين وصعوبة الإقلاع، والتأثير على الأشخاص المحيطين بسبب التدخين السلبي. قد يبدأ كتجربة أو تقليد للأصدقاء، والبدء المبكر يزيد القلق بشأن تأثيره على الدماغ الذي لا يزال في مرحلة النمو.
+            </div>
+            <div class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-white block mb-1">4.2 الكحول:</strong>
+              التأثير على الذاكرة والتركيز والحكم على الأمور، زيادة احتمالية الحوادث والإصابات، مشكلات الكبد والقلب، اضطرابات النوم والمزاج، مشكلات أسرية ودراسية واجتماعية، والاعتماد الجسدي والنفسي في بعض الحالات. وتزداد المخاطر لدى المراهقين.
+            </div>
+            <div class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-white block mb-1">4.3 المخدرات:</strong>
+              اضطراب وظائف المخ والذاكرة والانتباه، مشكلات نفسية وسلوكية، الاعتماد الجسدي أو النفسي، التأثير على القلب والجهاز العصبي وأعضاء أخرى حسب المادة، احتمالية التسمم والجرعة الزائدة، وتدهور العلاقات والمستوى الدراسي.
+            </div>
+            <div class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-white block mb-1">4.4 الاستخدام المفرط للهاتف:</strong>
+              اضطراب مواعيد النوم، تشتت الانتباه، إهمال الدراسة والواجبات، قلة النشاط البدني، ضعف التواصل المباشر مع الآخرين، والشعور بالضغط نتيجة المقارنة المستمرة. كثرة الاستخدام وحدها لا تعني بالضرورة وجود اضطراب.
+            </div>
+            <div class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-white block mb-1">4.5 الألعاب الإلكترونية:</strong>
+              إهمال الدراسة والواجبات، اضطرابات النوم، قلة النشاط البدني، ضعف العلاقات الاجتماعية، صعوبة التحكم في وقت اللعب، والاستمرار رغم ظهور أضرار واضحة. اللعب في حد ذاته ليس مرضًا، والخطورة في فقدان السيطرة وتقديمه على الحياة اليومية.
+            </div>
+            <div class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-white block mb-1">4.6 الاستخدام القهري للمحتوى الإباحي:</strong>
+              استهلاك وقت كبير على حساب المسؤوليات، صعوبة التحكم في الرغبة في المشاهدة، التأثير على النوم والتركيز، تكوين توقعات غير واقعية عن العلاقات، الشعور بالضيق عند فقدان السيطرة، والتعرض لمحتوى غير مناسب أو مؤذٍ.
+            </div>
+            <div class="bg-purple-950/40 border border-purple-500/25 p-3.5 rounded-xl">
+              <strong class="text-purple-200 block mb-1">4.7 العادة السرية (معلومة طبية مهمة):</strong>
+              سلوك شائع، ولا توجد أدلة على أن مجرد ممارستها تسبب العقم أو العمى أو ضعف الجسم أو فقدان الذاكرة. تستحق التقييم عند فقدان السيطرة، أو تعارضها مع الدراسة والنوم والمسؤوليات، أو محاولة التوقف دون نجاح، أو تحولها لوسيلة أساسية للهروب من الضغوط.
+            </div>
+            <div class="bg-white/5 p-3.5 rounded-xl">
+              <strong class="text-white block mb-1">4.8 القمار والمراهنات:</strong>
+              خسارة الأموال والمدخرات، تراكم الديون، الكذب وإخفاء الخسائر، المشكلات الأسرية، القلق والضغوط النفسية، إهمال الدراسة والمسؤوليات، والاستمرار في المراهنة لمحاولة تعويض الخسائر.
+            </div>
+          </div>
+        `
+      },
+      {
+        num: '05',
+        title: 'علامات التحذير',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">علامات تنبهك لوجود مشكلة</h4>
+          <p class="text-xs sm:text-sm text-slate-300 mb-3">مش لازم تظهر كل العلامات على الشخص، لكن وجود مجموعة منها واستمرارها يستحق الانتباه والتقييم.</p>
+          <ul class="list-disc pr-5 space-y-2 text-xs sm:text-sm text-slate-200">
+            <li>التفكير المستمر في السلوك أو المادة.</li>
+            <li>صعوبة التحكم في الاستخدام.</li>
+            <li>تكرار محاولات التوقف دون نجاح.</li>
+            <li>إهمال المسؤوليات بسبب السلوك.</li>
+            <li>الاستمرار رغم معرفة الأضرار.</li>
+            <li>الانعزال عن الأسرة والأصدقاء.</li>
+            <li>اضطراب النوم أو الروتين اليومي.</li>
+            <li>استخدام السلوك للهروب من المشكلات النفسية.</li>
+            <li>الشعور بالضيق عند عدم القدرة على ممارسته.</li>
+            <li>زيادة أولوية السلوك على الأنشطة المهمة.</li>
+          </ul>
+          <p class="mt-4 text-xs text-purple-300 bg-purple-950/40 p-3 rounded-xl">تذكّر: لا يمكن تشخيص الإدمان بمجرد ظهور علامة واحدة.</p>
+        `
+      },
+      {
+        num: '06',
+        title: 'أسباب الإدمان',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">لماذا يبدأ الإنسان في الإدمان؟</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-200">1. ضغط الأصدقاء:</strong> محاولة تقليد الآخرين أو الخوف من الرفض الاجتماعي.</div>
+            <div class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-200">2. الضغوط النفسية:</strong> محاولة الهروب من التوتر أو المشكلات أو المسؤوليات.</div>
+            <div class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-200">3. الوحدة والفراغ:</strong> غياب الأنشطة المفيدة أو الدعم الاجتماعي.</div>
+            <div class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-200">4. الفضول والتجربة:</strong> تجربة شيء جديد دون معرفة مخاطره أو احتمالات تطور المشكلة.</div>
+            <div class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-200">5. العوامل الأسرية والبيئية:</strong> ضعف الدعم أو التعرض المستمر لسلوكيات ضارة في المحيط.</div>
+            <div class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-200">6. عوامل بيولوجية ونفسية:</strong> بعض الأشخاص لديهم عوامل وراثية أو نفسية أو صحية تزيد قابلية تعرضهم للمشكلة.</div>
+          </div>
+        `
+      },
+      {
+        num: '07',
+        title: 'الوقاية',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">كيف تحمي نفسك من الإدمان؟</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+            <li class="bg-white/5 p-2.5 rounded-xl">• ابتعد عن تجربة المواد الضارة حتى لو كانت بدافع الفضول.</li>
+            <li class="bg-white/5 p-2.5 rounded-xl">• تعلم أن تقول لا لضغط الأصدقاء.</li>
+            <li class="bg-white/5 p-2.5 rounded-xl">• نظم وقتك بين الدراسة والراحة والهوايات.</li>
+            <li class="bg-white/5 p-2.5 rounded-xl">• مارس أنشطة رياضية واجتماعية مناسبة.</li>
+            <li class="bg-white/5 p-2.5 rounded-xl">• حافظ على مواعيد نوم منتظمة.</li>
+            <li class="bg-white/5 p-2.5 rounded-xl">• لا تستخدم الهاتف على حساب مسؤولياتك.</li>
+            <li class="bg-white/5 p-2.5 rounded-xl">• لا تجعل أي سلوك وسيلتك الوحيدة للتعامل مع الحزن أو التوتر.</li>
+            <li class="bg-white/5 p-2.5 rounded-xl">• تحدث مع شخص تثق به عندما تواجه مشكلة.</li>
+            <li class="bg-white/5 p-2.5 rounded-xl">• ابتعد عن البيئات التي تشجع السلوكيات الضارة.</li>
+            <li class="bg-white/5 p-2.5 rounded-xl">• اطلب المساعدة مبكرًا عندما تشعر بفقدان السيطرة.</li>
+          </ul>
+        `
+      },
+      {
+        num: '08',
+        title: 'التعافي والعلاج',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">كيف تبدأ رحلة التعافي؟</h4>
+          <ol class="space-y-2 text-xs sm:text-sm text-slate-200 mb-4">
+            <li class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-300">الخطوة الأولى: الاعتراف بالمشكلة:</strong> أن يدرك الشخص أن هناك سلوكًا يؤثر على حياته، دون إنكار أو جلد للذات.</li>
+            <li class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-300">الخطوة الثانية: طلب المساعدة:</strong> التحدث مع شخص بالغ موثوق أو طبيب أو أخصائي نفسي.</li>
+            <li class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-300">الخطوة الثالثة: التقييم المتخصص:</strong> تحديد نوع المشكلة ومدى تأثيرها ووجود أي مشكلات صحية أو نفسية مصاحبة.</li>
+            <li class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-300">الخطوة الرابعة: وضع خطة مناسبة:</strong> جلسات العلاج النفسي، العلاج الطبي عند الحاجة، الدعم الأسري، برامج علاج اضطرابات استخدام المواد، وتعديل العادات والأنشطة اليومية.</li>
+            <li class="bg-white/5 p-3 rounded-xl"><strong class="text-purple-300">الخطوة الخامسة: المتابعة والاستمرار:</strong> متابعة التقدم والتعامل مع أسباب المشكلة، وعدم اعتبار العودة للسلوك بعد فترة تعافٍ دليلًا على استحالة النجاح.</li>
+          </ol>
+          <div class="bg-rose-950/50 border border-rose-500/40 rounded-xl p-3 text-xs sm:text-sm text-rose-200">
+            <strong>تنبيه طبي مهم:</strong> الاعتماد على الكحول أو بعض المواد المخدرة قد يسبب أعراض انسحاب خطيرة. لا ينبغي محاولة التوقف المفاجئ أو علاج الأعراض ذاتيًا دون إشراف طبي.
+          </div>
+        `
+      },
+      {
+        num: '09',
+        title: 'مساعدة الآخرين',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">كيف تساعد شخصًا يعاني من الإدمان؟</h4>
+          <ul class="list-disc pr-5 space-y-2 text-xs sm:text-sm text-slate-200">
+            <li>استمع إليه دون سخرية أو إهانة.</li>
+            <li>لا تصفه بأنه ضعيف أو فاشل.</li>
+            <li>لا تنشر أسراره أو بياناته.</li>
+            <li>شجعه على طلب مساعدة متخصصة.</li>
+            <li>لا تحاول علاجه بنفسك.</li>
+            <li>أخبر شخصًا بالغًا موثوقًا إذا كان قاصرًا ويحتاج إلى مساعدة.</li>
+            <li>إذا ظهرت علامات تسمم أو جرعة زائدة أو خطر صحي حاد، اطلب الطوارئ فورًا.</li>
+          </ul>
+          <p class="mt-4 text-xs text-purple-200 bg-purple-950/40 p-3 rounded-xl">رسالة مهمة: مساعدة شخص يعاني من الإدمان لا تعني تحمل مسؤولية علاجه وحدك، بل مساعدته للوصول إلى الدعم المناسب.</p>
+        `
+      },
+      {
+        num: '10',
+        title: 'مفاهيم خاطئة',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">مفاهيم خاطئة وحقائق</h4>
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="bg-white/5 p-3 rounded-xl">
+              <div class="text-rose-300 font-bold">مفهوم خاطئ: المدمن شخص ضعيف الإرادة.</div>
+              <div class="text-emerald-300 font-semibold mt-1">الحقيقة: اضطرابات الإدمان مشكلات صحية معقدة وليست دليلًا على ضعف الشخصية.</div>
+            </div>
+            <div class="bg-white/5 p-3 rounded-xl">
+              <div class="text-rose-300 font-bold">مفهوم خاطئ: كل من يستخدم الهاتف كثيرًا مدمن.</div>
+              <div class="text-emerald-300 font-semibold mt-1">الحقيقة: كثرة الاستخدام وحدها لا تكفي لتشخيص اضطراب.</div>
+            </div>
+            <div class="bg-white/5 p-3 rounded-xl">
+              <div class="text-rose-300 font-bold">مفهوم خاطئ: لا يمكن التعافي من الإدمان.</div>
+              <div class="text-emerald-300 font-semibold mt-1">الحقيقة: التعافي ممكن، وهناك وسائل علاج ودعم فعالة.</div>
+            </div>
+            <div class="bg-white/5 p-3 rounded-xl">
+              <div class="text-rose-300 font-bold">مفهوم خاطئ: يجب إخفاء المشكلة عن الجميع.</div>
+              <div class="text-emerald-300 font-semibold mt-1">الحقيقة: طلب المساعدة من شخص موثوق أو متخصص خطوة مهمة.</div>
+            </div>
+            <div class="bg-white/5 p-3 rounded-xl">
+              <div class="text-rose-300 font-bold">مفهوم خاطئ: مجرد تكرار العادة السرية يعني الإدمان.</div>
+              <div class="text-emerald-300 font-semibold mt-1">الحقيقة: التقييم يعتمد على فقدان السيطرة والضرر الفعلي، وليس عدد المرات.</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        num: '11',
+        title: 'رسائل توعوية',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">رسائل توعوية قصيرة</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            ${[
+              'أنت تستحق حياة أفضل.',
+              'لا تخجل من طلب المساعدة.',
+              'الاعتراف بالمشكلة ليس ضعفًا، بل بداية التغيير.',
+              'صحتك أهم من أي عادة.',
+              'لا تجعل لحظة فضول تحدد مستقبلك.',
+              'ليس عليك مواجهة كل شيء وحدك.',
+              'التغيير لا يحتاج إلى الكمال، بل إلى خطوات مستمرة.',
+              'لا تحكم على إنسان من مشكلة يمر بها.',
+              'التعافي ممكن، والبدء متأخرًا أفضل من عدم البدء.',
+              'مستقبلك يستحق أن تحافظ عليه.'
+            ].map(msg => `<div class="bg-gradient-to-l from-purple-900/40 to-fuchsia-900/20 border border-purple-500/20 rounded-xl p-3 font-semibold text-purple-100">${msg}</div>`).join('')}
+          </div>
+        `
+      },
+      {
+        num: '12',
+        title: 'المصادر الطبية',
+        html: `
+          <h4 class="text-lg font-extrabold text-purple-300 mb-3">المصادر الطبية الموثوقة</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+            <li class="bg-white/5 p-3 rounded-xl">• منظمة الصحة العالمية – السلوكيات الإدمانية.</li>
+            <li class="bg-white/5 p-3 rounded-xl">• منظمة الصحة العالمية – التبغ والنيكوتين.</li>
+            <li class="bg-white/5 p-3 rounded-xl">• منظمة الصحة العالمية – اضطراب الألعاب الإلكترونية.</li>
+            <li class="bg-white/5 p-3 rounded-xl">• منظمة الصحة العالمية – أضرار القمار.</li>
+            <li class="bg-white/5 p-3 rounded-xl">• المعهد الوطني الأمريكي لتعاطي المخدرات – علاج المراهقين.</li>
+            <li class="bg-white/5 p-3 rounded-xl">• مركز مكافحة الأمراض – الكحول لدى الشباب.</li>
+          </ul>
+        `
+      }
     ];
 
     function guideCharacterSVG(sizeClass = 'w-28 h-28') {
