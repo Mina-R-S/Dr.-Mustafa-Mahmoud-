@@ -27,9 +27,7 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-          },
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
           colors: {
             obsidian: '#0B0B12',
             surface: '#12121F',
@@ -43,85 +41,43 @@
   </script>
 
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-      background-color: #0B0B12;
-      color: #F8FAFC;
-      overflow-x: hidden;
-      min-height: 100vh;
+      margin: 0; padding: 0; font-family: 'Cairo', sans-serif;
+      background-color: #0B0B12; color: #F8FAFC; overflow-x: hidden; min-height: 100vh;
     }
-
     .bg-mesh {
       background:
         radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.20) 0%, transparent 40%),
         radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.16) 0%, transparent 42%),
         radial-gradient(circle at 50% 50%, rgba(18, 18, 31, 1) 0%, #0B0B12 100%);
     }
-
     .glass-card {
       background: rgba(18, 18, 31, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(168, 85, 247, 0.22);
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
-
-    .glass-card-hover {
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
+    .glass-card-hover { transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
     .glass-card-hover:hover {
-      transform: translateY(-3px);
-      border-color: rgba(192, 132, 252, 0.55);
+      transform: translateY(-3px); border-color: rgba(192, 132, 252, 0.55);
       box-shadow: 0 14px 45px rgba(124, 58, 237, 0.28);
     }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
-    }
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.45; transform: scale(1); }
-      50% { opacity: 0.85; transform: scale(1.06); }
-    }
-    @keyframes waveHand {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-10deg); }
-    }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes blinkCursor {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes pulseGlow { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.06); } }
+    @keyframes waveHand { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
     .animate-float { animation: floatSlow 3.6s ease-in-out infinite; }
     .animate-glow { animation: pulseGlow 3s ease-in-out infinite; }
     .animate-wave { transform-origin: 75% 75%; animation: waveHand 2.4s ease-in-out infinite; }
     .animate-fade-up { animation: fadeInUp 0.38s ease-out forwards; }
-    .typing-cursor::after {
-      content: '▍';
-      color: #C084FC;
-      margin-right: 4px;
-      animation: blinkCursor 0.9s infinite;
-    }
-
+    .typing-cursor::after { content: '▍'; color: #C084FC; margin-right: 4px; animation: blinkCursor 0.9s infinite; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0B0B12; }
     ::-webkit-scrollbar-thumb { background: #4C1D95; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #7C3AED; }
-
-    .lung-tissue {
-      transition: fill 0.35s ease, filter 0.35s ease;
-    }
+    .lung-tissue { transition: fill 0.35s ease, filter 0.35s ease; }
   </style>
 </head>
 <body class="bg-mesh text-slate-100 flex flex-col min-h-screen">
@@ -131,9 +87,8 @@
     <div class="flex items-center gap-3 cursor-pointer" onclick="app.handleHeaderLogoClick()">
       <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-purple-900/50 overflow-hidden">
         <img src="./icon-192.png" alt="شعار المدرسة" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-        <svg style="display:none" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg style="display:none" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <path d="M12 15.5s-3.5-2.1-3.5-4.3a2 2 0 0 1 3.5-1.2 2 2 0 0 1 3.5 1.2c0 2.2-3.5 4.3-3.5 4.3z" fill="currentColor" stroke="none"/>
         </svg>
       </div>
       <div>
@@ -149,16 +104,12 @@
         تثبيت
       </button>
       <button onclick="app.openEncyclopedia()" class="px-3 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 border border-purple-400/30 text-purple-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition active:scale-95">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-        </svg>
-        <span class="hidden sm:inline">موسوعة التوعية</span>
-        <span class="sm:hidden">التوعية</span>
+        <span>موسوعة التوعية</span>
       </button>
     </div>
   </header>
 
-  <!-- Main Content Container -->
+  <!-- Main Content -->
   <main id="appRoot" class="flex-1 w-full max-w-4xl mx-auto px-4 pt-24 pb-28 flex flex-col justify-center">
     <div class="flex flex-col items-center justify-center py-20 text-purple-300">
       <div class="w-10 h-10 border-4 border-purple-500/30 border-t-purple-400 rounded-full animate-spin mb-4"></div>
@@ -166,14 +117,10 @@
     </div>
   </main>
 
-  <!-- Fixed Bottom Footer (Always Visible) -->
+  <!-- Fixed Bottom Footer -->
   <footer class="fixed bottom-0 inset-x-0 z-40 glass-card border-t border-purple-500/20 py-2.5 px-4 text-center">
-    <p class="text-xs sm:text-sm font-bold text-slate-200 leading-tight">
-      قام بهذا الموقع مدرسة الدكتور مصطفى محمود
-    </p>
-    <p class="text-[11px] sm:text-xs font-semibold text-purple-300 mt-0.5 leading-tight">
-      قام بتطوير هذا الموقع الطالب Mina.R.S
-    </p>
+    <p class="text-xs sm:text-sm font-bold text-slate-200 leading-tight">قام بهذا الموقع مدرسة الدكتور مصطفى محمود</p>
+    <p class="text-[11px] sm:text-xs font-semibold text-purple-300 mt-0.5 leading-tight">قام بتطوير هذا الموقع الطالب Mina.R.S</p>
   </footer>
 
   <!-- Toast -->
@@ -192,7 +139,7 @@
           <h2 class="text-lg sm:text-xl font-extrabold text-white">موسوعة التوعية ضد الإدمان</h2>
           <p class="text-xs text-purple-300">التثقيف والوقاية والصحة النفسية — 12 قسمًا موثوقًا</p>
         </div>
-        <button onclick="app.closeEncyclopedia()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 flex items-center justify-center font-bold text-xl transition">✕</button>
+        <button onclick="app.closeEncyclopedia()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 flex items-center justify-center font-bold text-xl">✕</button>
       </div>
       <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4">
         <div id="encTabs" class="md:col-span-4 flex md:flex-col gap-2 overflow-x-auto md:overflow-visible pb-2 md:pb-0"></div>
@@ -217,7 +164,11 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, updateDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const ADMIN_UID = 'za2ymjlJ5bWBuhuXHS2vu2DfK8E2';
+    const ADMIN_PASS_CHECK = 'mi56842356';
 
     const firebaseConfig = {
       apiKey: "AIzaSyBbhwkG_YCy8geqXL9YE-KK2Gm6f72hVL4",
@@ -230,6 +181,7 @@
     };
 
     let db = null;
+    let auth = null;
     let studentsCache = [];
     let unsubscribeStudents = null;
 
@@ -237,6 +189,7 @@
       try {
         const fbApp = initializeApp(firebaseConfig);
         db = getFirestore(fbApp);
+        auth = getAuth(fbApp);
       } catch (err) {
         console.error('Firebase init error:', err);
       }
@@ -265,10 +218,8 @@
     }
 
     function listenToStudents(callback) {
-      if (!db) {
-        const local = localStorage.getItem('maha_student_record');
-        studentsCache = local ? [JSON.parse(local)] : [];
-        callback(studentsCache);
+      if (!db || !auth?.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+        callback([]);
         return;
       }
       if (unsubscribeStudents) unsubscribeStudents();
@@ -283,8 +234,8 @@
         },
         (err) => {
           console.error('Snapshot error:', err);
-          const local = localStorage.getItem('maha_student_record');
-          callback(local ? [JSON.parse(local)] : []);
+          app.toast('تعذر قراءة البيانات: تحقق من صلاحيات الأدمن', '⚠️');
+          callback([]);
         }
       );
     }
@@ -419,16 +370,9 @@
 
     const app = {
       state: {
-        view: 'role',
-        student: null,
-        slideIndex: 0,
-        isTyping: false,
-        typeTimer: null,
-        lungDamage: 0,
-        currentQIndex: 0,
-        answers: {},
-        selectedAddiction: '',
-        activeEncIdx: 0
+        view: 'role', student: null, slideIndex: 0, isTyping: false,
+        typeTimer: null, lungDamage: 0, currentQIndex: 0, answers: {},
+        selectedAddiction: '', activeEncIdx: 0
       },
 
       init() {
@@ -530,21 +474,40 @@
       },
 
       viewAdminLogin() {
-        return `<div class="w-full max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-8 animate-fade-up"><div class="text-center mb-6"><div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-purple-600/25 border border-purple-400/40 flex items-center justify-center text-2xl">🔐</div><h2 class="text-xl font-extrabold text-white">دخول المسؤول (أدمن)</h2></div><form onsubmit="app.handleAdminLogin(event)" class="space-y-4"><input id="adminPassInput" type="password" required placeholder="••••••••••" class="w-full rounded-xl bg-black/40 border border-purple-500/30 px-4 py-3 text-white text-center tracking-widest" /><button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-purple-600 to-fuchsia-600 text-white font-extrabold">دخول لوحة التحكم</button><button type="button" onclick="app.go('role')" class="w-full py-2.5 rounded-xl bg-white/5 text-slate-300 text-sm font-bold">رجوع</button></form></div>`;
+        return `<div class="w-full max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-8 animate-fade-up"><div class="text-center mb-6"><div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-purple-600/25 border border-purple-400/40 flex items-center justify-center text-2xl">🔐</div><h2 class="text-xl font-extrabold text-white">دخول المسؤول (أدمن)</h2><p class="text-xs text-slate-300 mt-1">أدخل بريد حساب الأدمن وكلمة المرور</p></div><form onsubmit="app.handleAdminLogin(event)" class="space-y-4"><input id="adminEmailInput" type="email" required placeholder="admin@example.com" class="w-full rounded-xl bg-black/40 border border-purple-500/30 px-4 py-3 text-white text-center" /><input id="adminPassInput" type="password" required placeholder="••••••••••" class="w-full rounded-xl bg-black/40 border border-purple-500/30 px-4 py-3 text-white text-center tracking-widest" /><button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-purple-600 to-fuchsia-600 text-white font-extrabold">دخول لوحة التحكم</button><button type="button" onclick="app.go('role')" class="w-full py-2.5 rounded-xl bg-white/5 text-slate-300 text-sm font-bold">رجوع</button></form></div>`;
       },
 
-      handleAdminLogin(e) {
+      async handleAdminLogin(e) {
         e.preventDefault();
-        if (document.getElementById('adminPassInput').value.trim() === 'mi56842356') {
+        const email = document.getElementById('adminEmailInput').value.trim();
+        const pass = document.getElementById('adminPassInput').value.trim();
+        if (pass !== ADMIN_PASS_CHECK) {
+          this.toast('كلمة المرور غير صحيحة', '⚠️');
+          return;
+        }
+        try {
+          const cred = await signInWithEmailAndPassword(auth, email, pass);
+          if (cred.user.uid !== ADMIN_UID) {
+            await signOut(auth);
+            this.toast('هذا الحساب غير مصرح له كأدمن', '⚠️');
+            return;
+          }
           this.toast('تم تسجيل الدخول بنجاح', '🛡️');
           this.go('admin_dash');
-        } else {
-          this.toast('كلمة المرور غير صحيحة', '⚠️');
+        } catch (err) {
+          console.error(err);
+          this.toast('تعذر تسجيل الدخول من Firebase Auth', '⚠️');
         }
       },
 
+      async logoutAdmin() {
+        if (unsubscribeStudents) { unsubscribeStudents(); unsubscribeStudents = null; }
+        if (auth) await signOut(auth).catch(() => {});
+        this.go('role');
+      },
+
       viewAdminDash() {
-        return `<div class="w-full animate-fade-up space-y-5"><div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-xl sm:text-2xl font-black text-white">لوحة تحكم المسؤول</h2><button onclick="app.go('role')" class="px-4 py-2 rounded-xl bg-rose-600/20 border border-rose-500/30 text-rose-200 text-xs font-bold">تسجيل الخروج</button></div><div class="grid grid-cols-3 gap-3"><div class="glass-card rounded-2xl p-4 text-center"><div id="statTotal" class="text-2xl sm:text-3xl font-black text-white">0</div><div class="text-xs text-purple-300 mt-1">إجمالي المسجلين</div></div><div class="glass-card rounded-2xl p-4 text-center"><div id="statNonAddicted" class="text-2xl sm:text-3xl font-black text-emerald-400">0</div><div class="text-xs text-slate-300 mt-1">غير مدمن</div></div><div class="glass-card rounded-2xl p-4 text-center"><div id="statAddicted" class="text-2xl sm:text-3xl font-black text-fuchsia-400">0</div><div class="text-xs text-slate-300 mt-1">مدمن</div></div></div><div class="glass-card rounded-3xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-right text-xs sm:text-sm"><thead class="bg-purple-950/50 text-purple-200 border-b border-purple-500/20"><tr><th class="py-3.5 px-4">الاسم</th><th class="py-3.5 px-4">الهاتف</th><th class="py-3.5 px-4">السن</th><th class="py-3.5 px-4">الحالة</th><th class="py-3.5 px-4">النوع / المدة</th><th class="py-3.5 px-4 text-center">إجراء</th></tr></thead><tbody id="adminStudentsTable" class="divide-y divide-white/5"><tr><td colspan="6" class="py-8 text-center text-slate-400">جاري تحميل البيانات...</td></tr></tbody></table></div></div></div>`;
+        return `<div class="w-full animate-fade-up space-y-5"><div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-xl sm:text-2xl font-black text-white">لوحة تحكم المسؤول</h2><button onclick="app.logoutAdmin()" class="px-4 py-2 rounded-xl bg-rose-600/20 border border-rose-500/30 text-rose-200 text-xs font-bold">تسجيل الخروج</button></div><div class="grid grid-cols-3 gap-3"><div class="glass-card rounded-2xl p-4 text-center"><div id="statTotal" class="text-2xl sm:text-3xl font-black text-white">0</div><div class="text-xs text-purple-300 mt-1">إجمالي المسجلين</div></div><div class="glass-card rounded-2xl p-4 text-center"><div id="statNonAddicted" class="text-2xl sm:text-3xl font-black text-emerald-400">0</div><div class="text-xs text-slate-300 mt-1">غير مدمن</div></div><div class="glass-card rounded-2xl p-4 text-center"><div id="statAddicted" class="text-2xl sm:text-3xl font-black text-fuchsia-400">0</div><div class="text-xs text-slate-300 mt-1">مدمن</div></div></div><div class="glass-card rounded-3xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-right text-xs sm:text-sm"><thead class="bg-purple-950/50 text-purple-200 border-b border-purple-500/20"><tr><th class="py-3.5 px-4">الاسم</th><th class="py-3.5 px-4">الهاتف</th><th class="py-3.5 px-4">السن</th><th class="py-3.5 px-4">الحالة</th><th class="py-3.5 px-4">النوع / المدة</th><th class="py-3.5 px-4 text-center">إجراء</th></tr></thead><tbody id="adminStudentsTable" class="divide-y divide-white/5"><tr><td colspan="6" class="py-8 text-center text-slate-400">جاري تحميل البيانات...</td></tr></tbody></table></div></div></div>`;
       },
 
       bindAdminData() {
@@ -591,9 +554,7 @@
           name: document.getElementById('regName').value.trim(),
           phone: document.getElementById('regPhone').value.trim(),
           birthDate: document.getElementById('regBirth').value,
-          status: 'pending',
-          completed: false,
-          createdAt: Date.now()
+          status: 'pending', completed: false, createdAt: Date.now()
         };
         this.state.student = student;
         this.state.slideIndex = 0;
@@ -616,11 +577,7 @@
         let i = 0;
         this.state.typeTimer = setInterval(() => {
           el.textContent += text.charAt(i++);
-          if (i >= text.length) {
-            clearInterval(this.state.typeTimer);
-            this.state.isTyping = false;
-            el.classList.remove('typing-cursor');
-          }
+          if (i >= text.length) { clearInterval(this.state.typeTimer); this.state.isTyping = false; el.classList.remove('typing-cursor'); }
         }, 20);
       },
 
@@ -628,24 +585,13 @@
         const slide = PRESENTATION_SLIDES[this.state.slideIndex];
         const el = document.getElementById('slideTypeText');
         if (this.state.isTyping && el) {
-          clearInterval(this.state.typeTimer);
-          el.textContent = slide.text;
-          el.classList.remove('typing-cursor');
-          this.state.isTyping = false;
-          return;
+          clearInterval(this.state.typeTimer); el.textContent = slide.text; el.classList.remove('typing-cursor'); this.state.isTyping = false; return;
         }
-        if (this.state.slideIndex < PRESENTATION_SLIDES.length - 1) {
-          this.state.slideIndex++;
-          this.render();
-        } else {
-          this.go('status');
-        }
+        if (this.state.slideIndex < PRESENTATION_SLIDES.length - 1) { this.state.slideIndex++; this.render(); }
+        else { this.go('status'); }
       },
 
-      handleLungSim() {
-        this.state.lungDamage = Math.min(10, this.state.lungDamage + 1);
-        this.render();
-      },
+      handleLungSim() { this.state.lungDamage = Math.min(10, this.state.lungDamage + 1); this.render(); },
 
       viewStatus() {
         return `<div class="w-full max-w-xl mx-auto glass-card rounded-3xl p-7 text-center animate-fade-up space-y-5"><h2 class="text-2xl font-black text-white">هل أنت مدمن بالفعل أم غير مدمن؟</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><button onclick="app.selectStatus('non_addicted')" class="p-6 rounded-2xl bg-emerald-600/20 border border-emerald-400/40 text-emerald-100 font-extrabold text-lg">أنا غير مدمن</button><button onclick="app.selectStatus('addicted')" class="p-6 rounded-2xl bg-purple-600/30 border border-purple-400/50 text-white font-extrabold text-lg">أنا مدمن</button></div></div>`;
@@ -672,9 +618,7 @@
       },
 
       async selectAddiction(typeId) {
-        this.state.selectedAddiction = typeId;
-        this.state.currentQIndex = 0;
-        this.state.answers = {};
+        this.state.selectedAddiction = typeId; this.state.currentQIndex = 0; this.state.answers = {};
         this.state.student.addictionType = typeId;
         await updateStudentRecord(this.state.student.id, { addictionType: typeId });
         this.go('questions');
@@ -690,15 +634,9 @@
       async answerQuestion(opt) {
         const q = QUESTIONS[this.state.currentQIndex];
         this.state.answers[q.id] = opt;
-        if (this.state.currentQIndex < QUESTIONS.length - 1) {
-          this.state.currentQIndex++;
-          this.render();
-        } else {
-          const patch = {
-            answers: this.state.answers,
-            duration: this.state.answers.q1 || '-',
-            completed: true
-          };
+        if (this.state.currentQIndex < QUESTIONS.length - 1) { this.state.currentQIndex++; this.render(); }
+        else {
+          const patch = { answers: this.state.answers, duration: this.state.answers.q1 || '-', completed: true };
           this.state.student = { ...this.state.student, ...patch };
           await updateStudentRecord(this.state.student.id, patch);
           this.go('thank_you');
